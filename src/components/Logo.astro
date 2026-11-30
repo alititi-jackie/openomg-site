@@ -4,14 +4,21 @@ const { light = false, height = 34 } = Astro.props;
 const main = light ? '#FFFFFF' : '#151922';
 ---
 <span class="logo-lockup" aria-label="OpenOMG">
-  <svg height={height} viewBox="0 0 208 40" fill="none" role="img" aria-label="OpenOMG logo">
+  <svg height={height} width={height} viewBox="0 0 40 40" fill="none" role="img" aria-label="OpenOMG 标志">
     <circle cx="20" cy="20" r="18" fill="#FFB52E"/>
     <path d="M20 9v13" stroke="#151922" stroke-width="4.4" stroke-linecap="round"/>
     <circle cx="20" cy="29.5" r="2.9" fill="#151922"/>
-    <text x="46" y="28.5" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="800" fill={main}>Open</text>
-    <text x="118" y="28.5" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="800" fill="#FFB52E">OMG</text>
   </svg>
+  <span class="logo-words">
+    <span class="logo-wm" style={`color:${main}`}>Open<span class="omg">OMG</span></span>
+    <span class="logo-tag" style={`color:${main}`}><span class="w">O</span>h <span class="w">M</span>y <span class="w">G</span>od<span class="w">!</span></span>
+  </span>
 </span>
 <style>
-  .logo-lockup{display:inline-flex;align-items:center}
+  .logo-lockup{display:inline-flex;align-items:center;gap:9px}
+  .logo-words{display:inline-flex;flex-direction:column;line-height:1.04}
+  .logo-wm{font-family:Arial,Helvetica,sans-serif;font-size:23px;font-weight:800;letter-spacing:.2px}
+  .logo-wm .omg{color:#FFB52E}
+  .logo-tag{font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:800;letter-spacing:1.6px}
+  .logo-tag .w{color:#FFB52E;font-size:13.5px}
 </style>

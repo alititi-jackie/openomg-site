@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ArticleCard from '../components/ArticleCard.astro';
+import OmgMark from '../components/OmgMark.astro';
 import VideoCard from '../components/VideoCard.astro';
 import FactCard from '../components/FactCard.astro';
 import RandomBand from '../components/RandomBand.astro';
@@ -38,6 +39,10 @@ const siteLd = [
     <a class="hero-main" href={u(`articles/${heroMain.id}/`)}>
       <img class="ph" src={u(heroMain.data.coverImage)} alt={heroMain.data.coverAlt} fetchpriority="high" width="1200" height="675" />
       <span class="hero-shade"></span>
+      <span class="hero-brand" aria-hidden="true">
+        <span class="hb-line"><span class="om">O</span>h <span class="om">M</span>y <span class="om">G</span>od<span class="om">!</span></span>
+        <span class="hb-sub">打开世界 · 发现惊奇</span>
+      </span>
       <span class="hero-txt">
         <span class="chip">{categoryName(heroMain.data.category)} · 重点精选</span>
         <h1>{heroMain.data.title}</h1>
@@ -50,6 +55,7 @@ const siteLd = [
         <a class="hero-card" href={u(`articles/${a.id}/`)}>
           <img class="ph" src={u(a.data.coverImage)} alt={a.data.coverAlt} loading="lazy" width="640" height="400" />
           <span class="hero-shade"></span>
+          <OmgMark a={a} variant="chip" />
           <span class="hero-txt">
             <span class="chip ghost">{categoryName(a.data.category)}</span>
             <h3>{a.data.title}</h3>

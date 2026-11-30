@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import ActButtons from '../../components/ActButtons.astro';
+import OmgMark from '../../components/OmgMark.astro';
 import RandomBand from '../../components/RandomBand.astro';
 import { categoryName } from '../../data/site';
 import { u, fmtDate, readingMinutes } from '../../utils/site';
@@ -51,6 +52,7 @@ const ld = [
       <span>{d.title}</span>
     </nav>
     <header class="article-head">
+      <OmgMark a={a} variant="line" />
       <span class="chip">{categoryName(d.category)}</span>
       <h1>{d.title}</h1>
       <p class="desc">{d.description}</p>

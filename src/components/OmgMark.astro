@@ -1,0 +1,18 @@
+---
+interface Props { a: any; variant?: 'chip' | 'line' }
+const { a, variant = 'chip' } = Astro.props;
+const d = a?.data ?? a ?? {};
+const show = d.category === 'amazing' || d.featured === true || d.todayOmg === true;
+---
+{show && variant === 'chip' && (
+  <span class="omg-chip" aria-hidden="true"><span class="w">O</span>h <span class="w">M</span>y <span class="w">G</span>od!</span>
+)}
+{show && variant === 'line' && (
+  <div class="omg-line" aria-hidden="true"><span class="w">O</span>h <span class="w">M</span>y <span class="w">G</span>od<span class="w">!</span></div>
+)}
+<style>
+  .omg-chip{position:absolute;top:10px;left:10px;z-index:3;background:#FFB52E;color:#151922;font-weight:900;font-size:13px;line-height:1;padding:6px 10px;border-radius:8px;letter-spacing:.4px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+  .omg-chip .w{font-size:1.18em}
+  .omg-line{font-weight:800;font-size:19px;color:#151922;letter-spacing:.6px;margin:2px 0 8px}
+  .omg-line .w{color:#FFB52E;font-size:1.3em}
+</style>

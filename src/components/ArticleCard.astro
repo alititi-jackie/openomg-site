@@ -1,6 +1,7 @@
 ---
 import { categoryName } from '../data/site';
 import { u, fmtDate } from '../utils/site';
+import OmgMark from './OmgMark.astro';
 interface Props { a: any; eager?: boolean }
 const { a, eager = false } = Astro.props;
 const d = a.data;
@@ -8,6 +9,7 @@ const d = a.data;
 <article class="card">
   <a class="thumb" href={u(`articles/${a.id}/`)} aria-label={d.title}>
     <img src={u(d.coverImage)} alt={d.coverAlt} loading={eager ? 'eager' : 'lazy'} width="640" height="360" />
+    <OmgMark a={a} variant="chip" />
   </a>
   <div class="body">
     <div><span class="tag-chip">{categoryName(d.category)}</span></div>

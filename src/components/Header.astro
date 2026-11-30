@@ -29,8 +29,6 @@ const isOn = (href: string) => href === '/' ? path === '/' : path.startsWith(hre
       {NAV.map((n) => <a href={u(n.href)} class={isOn(n.href) ? 'on' : ''}>{n.label}</a>)}
       <a href={u('facts/')}>知识</a>
       <a href={u('records/')}>世界之最</a>
-      <a href={u('search/')}>搜索</a>
-      <a href={u('favorites/')}>收藏</a>
     </div>
   </nav>
 </header>

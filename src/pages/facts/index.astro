@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import FactCard from '../../components/FactCard.astro';
+import RandomBand from '../../components/RandomBand.astro';
+import { u } from '../../utils/site';
+const facts = (await getCollection('facts', ({ data }) => data.status === 'published'))
+  .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+---
+<Base title="趣味知识｜你知道吗｜OpenOMG" description="简短有趣又有出处的冷知识：动物、人体、地球与宇宙——每一条都注明可靠来源，不传播未经核实的说法。">
+  <nav class="crumbs" aria-label="面包屑"><a href={u('')}>首页</a><span>›</span><span>趣味知识</span></nav>
+  <div class="cat-hero">
+    <span class="chip">Did You Know</span>
+    <h1>趣味知识</h1>
+    <p>每条冷知识都经过来源核实并注明出处。知道得越多，世界越有意思。</p>
+  </div>
+  <div class="facts-strip" style="margin-top:20px">
+    {facts.map((f) => <FactCard f={f} />)}
+  </div>
+  <RandomBand />
+</Base>

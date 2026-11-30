@@ -1,0 +1,11 @@
+---
+import Info from '../layouts/Info.astro';
+import { CONTACT_EMAIL } from '../utils/site';
+---
+<Info title="联系我们｜OpenOMG" description="联系 OpenOMG：内容合作、纠错、版权与一般咨询。" crumb="联系我们">
+  <p>欢迎通过电子邮件与我们联系：</p>
+  <p style="font-size:19px"><strong><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></strong></p>
+  <h2>联系事项</h2>
+  <p>内容纠错请注明文章网址与错误之处；版权相关请注明权利证明与涉及的内容链接；合作与建议请简单说明来意。我们会在合理时间内回复。</p>
+  <p>如需删除或更正涉及您的内容，请参阅<a href="/copyright/">版权声明</a>中的删除申请说明。</p>
+</Info>

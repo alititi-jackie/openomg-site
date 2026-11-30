@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../utils/site';
+---
+<Base title="我的收藏｜OpenOMG" description="你在 OpenOMG 收藏的文章、视频与知识，保存在当前浏览器中。" noindex={true}>
+  <nav class="crumbs" aria-label="面包屑"><a href={u('')}>首页</a><span>›</span><span>我的收藏</span></nav>
+  <h1 style="font-size:28px;margin:10px 0 4px">我的收藏</h1>
+  <p style="color:var(--ink-2)">收藏保存在当前浏览器（localStorage）中，不上传服务器。换设备或清理浏览器数据后收藏会消失。</p>
+  <div class="sort-row">
+    <span class="lbl">类型：</span>
+    <button class="sort-btn on" data-filter="all" type="button">全部</button>
+    <button class="sort-btn" data-filter="article" type="button">文章</button>
+    <button class="sort-btn" data-filter="video" type="button">视频</button>
+    <button class="sort-btn" data-filter="fact" type="button">知识</button>
+    <button class="sort-btn" data-filter="record" type="button">世界之最</button>
+    <button class="sort-btn" id="clearFav" type="button" style="margin-left:auto">清空收藏</button>
+  </div>
+  <div class="grid c4" id="favGrid"></div>
+  <div class="empty-note" id="favEmpty" style="display:none">还没有收藏。去逛逛，看到喜欢的点「收藏」就会出现在这里。</div>
+  <script is:inline define:vars={{ base: u('') }}>
+    (function () {
+      var KEY = 'openomg-favorites-v1';
+      var grid = document.getElementById('favGrid');
+      var empty = document.getElementById('favEmpty');
+      var filter = 'all';
+      function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+      function render() {
+        var list = load().filter(function (x) { return filter === 'all' || x.type === filter; });
+        empty.style.display = list.length ? 'none' : '';
+        grid.innerHTML = list.map(function (x) {
+          var thumb = x.cover
+            ? '<a class="thumb" href="' + base + x.href + '"><img src="' + base + x.cover + '" alt="" loading="lazy"></a>'
+            : '';
+          return '<article class="card">' + thumb + '<div class="body"><div><span class="tag-chip">' +
+            (x.kind || x.type) + '</span></div><h3><a href="' + base + x.href + '">' + x.title + '</a></h3></div></article>';
+        }).join('');
+      }
+      window.__omgFavChanged = render;
+      document.querySelectorAll('[data-filter]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-filter]').forEach(function (b) { b.classList.remove('on'); });
+          btn.classList.add('on');
+          filter = btn.dataset.filter;
+          render();
+        });
+      });
+      document.getElementById('clearFav').addEventListener('click', function () {
+        localStorage.removeItem(KEY);
+        render();
+      });
+      render();
+    })();
+  </script>
+</Base>

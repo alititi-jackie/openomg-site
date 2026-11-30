@@ -1,0 +1,44 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ActButtons from '../../components/ActButtons.astro';
+import RandomBand from '../../components/RandomBand.astro';
+import { u, fmtDate } from '../../utils/site';
+
+export async function getStaticPaths() {
+  const all = await getCollection('records', ({ data }) => data.status === 'published');
+  return all.map((r) => ({ params: { slug: r.id }, props: { r } }));
+}
+const { r } = Astro.props;
+const d = r.data;
+const { Content } = await render(r);
+---
+<Base title={d.title} description={d.description} image={d.coverImage} type="article" publishedAt={d.publishedAt}>
+  <div data-viewed={`records/${r.id}`}>
+    <nav class="crumbs" aria-label="面包屑">
+      <a href={u('')}>首页</a><span>›</span><a href={u('records/')}>世界之最</a><span>›</span><span>{d.title}</span>
+    </nav>
+    <header class="article-head">
+      <span class="chip">世界之最 · {d.category}</span>
+      <h1>{d.title}</h1>
+      <p class="desc">{d.description}</p>
+      <div class="article-meta">
+        <span>纪录：{d.recordValue}</span><span>保持者：{d.holder}</span><span>核实日期：{d.verifiedDate}</span>
+      </div>
+    </header>
+    <figure style="margin:0">
+      <div class="cover"><img src={u(d.coverImage)} alt={d.coverAlt} fetchpriority="high" width="1200" height="675" /></div>
+      <figcaption class="credit">图片：{d.imageCredit}（{d.imageLicense}）</figcaption>
+    </figure>
+    <ActButtons type="record" id={r.id} title={d.title} href={`records/${r.id}/`} cover={d.coverImage} kind="世界之最" />
+    <div class="article-body"><Content /></div>
+    <div class="refs">
+      <h3>纪录来源</h3>
+      <ul>
+        <li>主要来源：<a href={d.sourceUrl} target="_blank" rel="noopener nofollow">{d.sourceName}</a>（核实于 {d.verifiedDate}）</li>
+        {d.references.map((x) => <li><a href={x.url} target="_blank" rel="noopener nofollow">{x.title}</a></li>)}
+      </ul>
+    </div>
+    <RandomBand />
+  </div>
+</Base>

@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCatalog } from '../data/catalog';
+import { u } from '../utils/site';
+const catalog = await getCatalog();
+---
+<Base title="随机发现｜OpenOMG" description="随机打开一篇 OpenOMG 的精彩内容：世界之大，无奇不有。" noindex={true}>
+  <div class="random-band" style="margin-top:40px">
+    <h2>随机发现 · Surprise Me!</h2>
+    <p>正在为你从 {catalog.length} 条内容中随机挑选一篇…</p>
+    <p><a class="btn" href={u('')}>先回首页逛逛</a></p>
+  </div>
+  <script type="application/json" id="catalog" set:html={JSON.stringify(catalog)} />
+  <script is:inline define:vars={{ base: u('') }}>
+    (function () {
+      var catalog = JSON.parse(document.getElementById('catalog').textContent);
+      var viewed = [];
+      try { viewed = JSON.parse(localStorage.getItem('openomg-viewed-v1')) || []; } catch (e) {}
+      var keys = viewed.map(function (v) { return v; });
+      var fresh = catalog.filter(function (x) { return keys.indexOf(x.type + 's/' + x.id) < 0 && keys.indexOf(x.href.replace(/\/$/, '')) < 0; });
+      var pool = fresh.length ? fresh : catalog;
+      var pick = pool[Math.floor(Math.random() * pool.length)];
+      if (pick) location.replace(base + pick.href);
+    })();
+  </script>
+</Base>

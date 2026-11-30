@@ -1,0 +1,97 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SEO from '../components/SEO.astro';
+import { u } from '../utils/site';
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: string;
+  publishedAt?: Date | string;
+  updatedAt?: Date | string;
+  jsonLd?: any;
+  noindex?: boolean;
+}
+const p = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SEO {...p} />
+    <link rel="icon" type="image/svg+xml" href={u('favicon.svg')} />
+    <link rel="apple-touch-icon" href={u('icons/apple-touch-icon.png')} />
+    <link rel="alternate" type="application/rss+xml" title="OpenOMG 最新内容" href={u('rss.xml')} />
+    <meta name="theme-color" content="#151922" />
+  </head>
+  <body>
+    <Header />
+    <main class="wrap">
+      <slot />
+    </main>
+    <Footer />
+    <button class="back-top" id="backTop" aria-label="回到顶部">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-7 7 7-7 7 7"/></svg>
+    </button>
+    <script is:inline>
+      (function () {
+        var KEY = 'openomg-favorites-v1';
+        function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+        function save(list) { localStorage.setItem(KEY, JSON.stringify(list)); }
+        function syncBtn(btn) {
+          var list = load();
+          var hit = list.some(function (x) { return x.type === btn.dataset.favType && x.id === btn.dataset.favId; });
+          btn.classList.toggle('faved', hit);
+          var label = btn.querySelector('[data-fav-label]');
+          if (label) label.textContent = hit ? '已收藏' : '收藏';
+        }
+        document.querySelectorAll('[data-fav-type]').forEach(function (btn) {
+          syncBtn(btn);
+          btn.addEventListener('click', function () {
+            var item = {
+              type: btn.dataset.favType, id: btn.dataset.favId,
+              title: btn.dataset.favTitle || '', href: btn.dataset.favHref || '',
+              cover: btn.dataset.favCover || '', kind: btn.dataset.favKind || '',
+            };
+            var list = load();
+            var idx = list.findIndex(function (x) { return x.type === item.type && x.id === item.id; });
+            if (idx >= 0) list.splice(idx, 1); else list.unshift(item);
+            save(list);
+            document.querySelectorAll('[data-fav-type="' + item.type + '"][data-fav-id="' + item.id + '"]').forEach(syncBtn);
+            if (window.__omgFavChanged) window.__omgFavChanged();
+          });
+        });
+        document.querySelectorAll('[data-share]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var url = btn.dataset.shareUrl || location.href;
+            var title = btn.dataset.shareTitle || document.title;
+            if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); }
+            else if (navigator.clipboard) {
+              navigator.clipboard.writeText(url).then(function () {
+                var label = btn.querySelector('[data-share-label]');
+                if (label) { var old = label.textContent; label.textContent = '链接已复制'; setTimeout(function () { label.textContent = old; }, 1600); }
+              });
+            }
+          });
+        });
+        var viewed = document.querySelector('[data-viewed]');
+        if (viewed) {
+          try {
+            var VKEY = 'openomg-viewed-v1';
+            var v = JSON.parse(localStorage.getItem(VKEY)) || [];
+            var entry = viewed.dataset.viewed;
+            v = v.filter(function (x) { return x !== entry; });
+            v.unshift(entry);
+            localStorage.setItem(VKEY, JSON.stringify(v.slice(0, 40)));
+          } catch (e) {}
+        }
+        var bt = document.getElementById('backTop');
+        addEventListener('scroll', function () { bt.classList.toggle('show', scrollY > 700); }, { passive: true });
+        bt.addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
+      })();
+    </script>
+  </body>
+</html>

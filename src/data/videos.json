@@ -1,0 +1,112 @@
+[
+  {
+    "id": "v-aurora-nasa", "stableId": "aurora-from-space-nasa", "platform": "youtube", "videoId": "PBJAR3-UvSQ",
+    "title": "从太空看极光：国际空间站视角的地球光环",
+    "originalTitle": "Stunning Aurora Borealis from Space in Ultra-High Definition",
+    "description": "NASA 发布的超高清延时摄影：从国际空间站俯瞰，绿色极光像活物一样在地球夜面上方流动。这是地面上永远看不到的角度。",
+    "sourceName": "NASA", "channelId": "", "sourceUrl": "https://www.youtube.com/watch?v=PBJAR3-UvSQ",
+    "thumbnail": "images/videos/aurora-timelapse-nasa.webp", "category": "nature",
+    "tags": ["极光", "太空", "地球"], "duration": "5:11", "publishedAt": "2026-11-28", "addedAt": "2026-11-29",
+    "aspectRatio": "16:9", "isShort": false, "embeddable": true, "featured": true,
+    "relatedArticles": ["aurora-science"], "status": "published", "lastCheckedAt": "2026-11-29"
+  },
+  {
+    "id": "v-jwst-nasa", "stableId": "jwst-first-images-nasa", "platform": "youtube", "videoId": "1C_zuHf6lP4",
+    "title": "韦布望远镜的第一批全彩照片：看见宇宙的婴儿期",
+    "originalTitle": "Highlights: First Images from the James Webb Space Telescope",
+    "description": "NASA 精选的韦布空间望远镜首批全彩图像集锦：星系团、恒星托儿所与系外行星大气——人类迄今最深邃的宇宙视野。",
+    "sourceName": "NASA", "channelId": "", "sourceUrl": "https://www.youtube.com/watch?v=1C_zuHf6lP4",
+    "thumbnail": "images/videos/jwst-first-images.webp", "category": "technology",
+    "tags": ["望远镜", "宇宙", "NASA"], "duration": "3:21", "publishedAt": "2026-11-27", "addedAt": "2026-11-29",
+    "aspectRatio": "16:9", "isShort": false, "embeddable": true, "featured": true,
+    "relatedArticles": ["jwst-deep-space"], "status": "published", "lastCheckedAt": "2026-11-29"
+  },
+  {
+    "id": "v-crystal-cave-bbc", "stableId": "naica-crystal-cave-bbc", "platform": "youtube", "videoId": "HeiMfLmJtzk",
+    "title": "走进水晶洞：比人还高的巨型石膏晶体",
+    "originalTitle": "Amazing Crystal Cave - How Earth Made Us - S1 Ep1 Preview - BBC",
+    "description": "BBC 镜头走进墨西哥奈卡水晶洞：高温高湿的地下空间里，生长着长达十多米的石膏巨晶，人站在旁边显得格外渺小。",
+    "sourceName": "BBC", "channelId": "", "sourceUrl": "https://www.youtube.com/watch?v=HeiMfLmJtzk",
+    "thumbnail": "images/videos/crystal-cave-documentary.webp", "category": "nature",
+    "tags": ["洞穴", "晶体", "地质"], "duration": "1:22", "publishedAt": "2026-11-26", "addedAt": "2026-11-29",
+    "aspectRatio": "16:9", "isShort": false, "embeddable": true, "featured": false,
+    "relatedArticles": ["naica-crystal-cave"], "status": "published", "lastCheckedAt": "2026-11-29"
+  },
+  {
+    "id": "v-bagger-mega", "stableId": "bucket-wheel-excavators-in-action", "platform": "youtube", "videoId": "jU0G6PvqOhU",
+    "title": "巨型斗轮挖掘机作业实拍：陆地巨兽如何挖山",
+    "originalTitle": "MEGA Bucket Wheel Excavators in Action",
+    "description": "Mega Machines 频道的实拍合辑：世界上最大的陆地机械之一——斗轮挖掘机如何一轮一轮啃食矿山，一天挖走一座小山。",
+    "sourceName": "Mega Machines Channel", "channelId": "", "sourceUrl": "https://www.youtube.com/watch?v=jU0G6PvqOhU",
+    "thumbnail": "images/videos/bucket-wheel-excavator.webp", "category": "engineering",
+    "tags": ["挖掘机", "矿山", "巨型机械"], "duration": "9:43", "publishedAt": "2026-11-25", "addedAt": "2026-11-29",
+    "aspectRatio": "16:9", "isShort": false, "embeddable": true, "featured": false,
+    "relatedArticles": ["bucket-wheel-excavator"], "status": "published", "lastCheckedAt": "2026-11-29"
+  },
+  {
+    "id": "v-root-bridge", "stableId": "living-root-bridges-meghalaya-film", "platform": "youtube", "videoId": "HWHSrE5bq1U",
+    "title": "活树根桥：用几十年时间「种」出一座桥",
+    "originalTitle": "The living bridges of Meghalaya",
+    "description": "印度梅加拉亚邦的卡西族人把橡胶榕的气生根引入空心树干，引导它们跨越河流——一座桥要生长几十年，却能使用几百年。",
+    "sourceName": "Abiezer Coppe", "channelId": "", "sourceUrl": "https://www.youtube.com/watch?v=HWHSrE5bq1U",
+    "thumbnail": "images/videos/living-root-bridge.webp", "category": "culture",
+    "tags": ["树根桥", "印度", "传统智慧"], "duration": "4:34", "publishedAt": "2026-11-24", "addedAt": "2026-11-29",
+    "aspectRatio": "16:9", "isShort": false, "embeddable": true, "featured": false,
+    "relatedArticles": ["living-root-bridges"], "status": "published", "lastCheckedAt": "2026-11-29"
+  },
+  {
+    "id": "v-derinkuyu-history", "stableId": "derinkuyu-ancient-underground-city-history", "platform": "youtube", "videoId": "9lCxDgCd7dc",
+    "title": "能住两万人的古代地下城：德林库尤之谜",
+    "originalTitle": "Ancient Underground City Discovered in Turkey | Cities of the Underworld",
+    "description": "HISTORY 频道探访土耳其德林库尤地下城：十几层深的地下空间里有居室、学校、酒窖和通风井，古人为何要把整座城市藏进地下？",
+    "sourceName": "HISTORY", "channelId": "", "sourceUrl": "https://www.youtube.com/watch?v=9lCxDgCd7dc",
+    "thumbnail": "images/videos/derinkuyu-underground-city.webp", "category": "culture",
+    "tags": ["地下城", "土耳其", "古代建筑"], "duration": "10:21", "publishedAt": "2026-11-23", "addedAt": "2026-11-29",
+    "aspectRatio": "16:9", "isShort": false, "embeddable": true, "featured": false,
+    "relatedArticles": ["derinkuyu-underground-city"], "status": "published", "lastCheckedAt": "2026-11-29"
+  },
+  {
+    "id": "v-atlas-bd", "stableId": "boston-dynamics-atlas-on-a-roll", "platform": "youtube", "videoId": "NL65Awuv8gU",
+    "title": "Atlas 人形机器人：翻滚、行走与全身控制",
+    "originalTitle": "Atlas on a Roll | Classical Motor Controls and Whole-Body RL",
+    "description": "波士顿动力官方视频：电动版 Atlas 展示全身控制与强化学习结合的行走、翻滚动作——人形机器人离「像人一样动」又近了一步。",
+    "sourceName": "Boston Dynamics", "channelId": "", "sourceUrl": "https://www.youtube.com/watch?v=NL65Awuv8gU",
+    "thumbnail": "images/videos/humanoid-robot-atlas.webp", "category": "technology",
+    "tags": ["机器人", "人形机器人", "AI"], "duration": "2:51", "publishedAt": "2026-11-22", "addedAt": "2026-11-29",
+    "aspectRatio": "16:9", "isShort": false, "embeddable": true, "featured": false,
+    "relatedArticles": ["humanoid-robot-balance"], "status": "published", "lastCheckedAt": "2026-11-29"
+  },
+  {
+    "id": "v-tbm-doc", "stableId": "gigantic-tunnel-boring-machines-documentary", "platform": "youtube", "videoId": "E1UNZNQzmFs",
+    "title": "巨型盾构机纪录片：在地下掘进一座城市的通道",
+    "originalTitle": "Gigantic Tunnel Drilling Machines | Men and Machines | Free Documentary",
+    "description": "Free Documentary 出品：跟随巨型隧道掘进机深入地下，看它如何一边切削岩层、一边拼装隧道管片，在城市下方悄无声息地穿行。",
+    "sourceName": "Free Documentary", "channelId": "", "sourceUrl": "https://www.youtube.com/watch?v=E1UNZNQzmFs",
+    "thumbnail": "images/videos/tunnel-boring-machine.webp", "category": "engineering",
+    "tags": ["盾构机", "隧道", "工程"], "duration": "46:25", "publishedAt": "2026-11-21", "addedAt": "2026-11-29",
+    "aspectRatio": "16:9", "isShort": false, "embeddable": true, "featured": false,
+    "relatedArticles": ["tunnel-boring-machine"], "status": "published", "lastCheckedAt": "2026-11-29"
+  },
+  {
+    "id": "v-ship-launch", "stableId": "spectacular-ship-launch-compilation", "platform": "youtube", "videoId": "_i0r2kg6ysE",
+    "title": "巨轮下水合集：30 多次侧滑入水的震撼瞬间",
+    "originalTitle": "SPLASH! Spectacular Ship Launch Compilation (30+ Launches in One Video!)",
+    "description": "ShipTV 合辑：大型船舶从船台侧滑入水的瞬间，巨浪、倾斜与欢呼——为什么新船下水要搞得这么惊心动魄？看完再读我们的下水原理文章。",
+    "sourceName": "ShipTV - Schiffskanal", "channelId": "", "sourceUrl": "https://www.youtube.com/watch?v=_i0r2kg6ysE",
+    "thumbnail": "images/videos/ship-launch-splash.webp", "category": "engineering",
+    "tags": ["船舶", "下水", "造船"], "duration": "9:38", "publishedAt": "2026-11-20", "addedAt": "2026-11-29",
+    "aspectRatio": "16:9", "isShort": false, "embeddable": true, "featured": false,
+    "relatedArticles": ["ship-launching"], "status": "published", "lastCheckedAt": "2026-11-29"
+  },
+  {
+    "id": "v-biolu-bloomberg", "stableId": "bioluminescent-waves-monterey-bloomberg", "platform": "youtube", "videoId": "QJc8wtsHeEg",
+    "title": "加州海湾的蓝色荧光浪：夜光藻爆发实拍",
+    "originalTitle": "Bioluminescent Waves Glow in Monterey Bay, California",
+    "description": "彭博社新闻实拍：夜光藻爆发时，蒙特雷湾的海浪泛起电光蓝——每一道浪花破碎的瞬间，都是无数微生物在发光。",
+    "sourceName": "Bloomberg News", "channelId": "", "sourceUrl": "https://www.youtube.com/watch?v=QJc8wtsHeEg",
+    "thumbnail": "images/videos/bioluminescent-bay.webp", "category": "nature",
+    "tags": ["生物发光", "海洋", "夜光藻"], "duration": "0:51", "publishedAt": "2026-11-19", "addedAt": "2026-11-29",
+    "aspectRatio": "16:9", "isShort": false, "embeddable": true, "featured": false,
+    "relatedArticles": ["bioluminescent-waves"], "status": "published", "lastCheckedAt": "2026-11-29"
+  }
+]

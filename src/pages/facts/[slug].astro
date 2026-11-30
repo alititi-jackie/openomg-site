@@ -1,0 +1,41 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import FactCard from '../../components/FactCard.astro';
+import ActButtons from '../../components/ActButtons.astro';
+import { u, fmtDate } from '../../utils/site';
+
+export async function getStaticPaths() {
+  const all = await getCollection('facts', ({ data }) => data.status === 'published');
+  return all.map((f) => ({ params: { slug: f.id }, props: { f, all } }));
+}
+const { f, all } = Astro.props;
+const d = f.data;
+const { Content } = await render(f);
+const others = all.filter((x) => x.id !== f.id).slice(0, 3);
+---
+<Base title={d.title} description={d.summary} type="article" publishedAt={d.publishedAt}>
+  <div data-viewed={`facts/${f.id}`}>
+    <nav class="crumbs" aria-label="面包屑">
+      <a href={u('')}>首页</a><span>›</span><a href={u('facts/')}>趣味知识</a><span>›</span><span>{d.title}</span>
+    </nav>
+    <header class="article-head">
+      <span class="chip">趣味知识</span>
+      <h1>{d.title}</h1>
+      <p class="desc">{d.summary}</p>
+      <div class="article-meta"><span>发布于 {fmtDate(d.publishedAt)}</span><span>分类：{d.category}</span></div>
+    </header>
+    <div class="article-body"><Content /></div>
+    <ActButtons type="fact" id={f.id} title={d.title} href={`facts/${f.id}/`} kind="趣味知识" />
+    <div class="refs">
+      <h3>事实来源</h3>
+      <ul><li><a href={d.sourceUrl} target="_blank" rel="noopener nofollow">{d.sourceName}</a></li></ul>
+    </div>
+    {others.length > 0 && (
+      <section class="section">
+        <div class="section-head"><h2>更多冷知识</h2></div>
+        <div class="facts-strip">{others.map((x) => <FactCard f={x} />)}</div>
+      </section>
+    )}
+  </div>
+</Base>

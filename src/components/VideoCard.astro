@@ -1,0 +1,17 @@
+---
+import { u } from '../utils/site';
+interface Props { v: any; eager?: boolean }
+const { v, eager = false } = Astro.props;
+---
+<article class="card">
+  <a class="thumb" href={u(`videos/watch/${v.stableId}/`)} aria-label={v.title}>
+    <img src={u(v.thumbnail)} alt={v.title} loading={eager ? 'eager' : 'lazy'} width="640" height="360" />
+    <span class="play-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+    {v.duration && <span class="duration">{v.duration}</span>}
+    {v.isShort && <span class="short-badge">Shorts</span>}
+  </a>
+  <div class="body">
+    <h3><a href={u(`videos/watch/${v.stableId}/`)}>{v.title}</a></h3>
+    <div class="foot"><span>{v.sourceName}</span></div>
+  </div>
+</article>

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /search/
+Disallow: /favorites/
+Disallow: /discover/
+
+Sitemap: https://openomg.com/sitemap-index.xml

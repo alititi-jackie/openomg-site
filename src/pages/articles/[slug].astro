@@ -1,0 +1,103 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import ActButtons from '../../components/ActButtons.astro';
+import RandomBand from '../../components/RandomBand.astro';
+import { categoryName } from '../../data/site';
+import { u, fmtDate, readingMinutes } from '../../utils/site';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('articles', ({ data }) => data.status === 'published'))
+    .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+  return all.map((a, i) => ({
+    params: { slug: a.id },
+    props: { a, prev: all[i - 1] || null, next: all[i + 1] || null, all },
+  }));
+}
+const { a, prev, next, all } = Astro.props;
+const d = a.data;
+const { Content } = await render(a);
+const minutes = readingMinutes(a.body || '');
+const related = all.filter((x) => x.id !== a.id && x.data.category === d.category).slice(0, 4);
+const relatedFill = related.length >= 2 ? related : [...related, ...all.filter((x) => x.id !== a.id && x.data.category !== d.category)].slice(0, 4);
+const absUrl = new URL(u(`articles/${a.id}/`), Astro.site).toString();
+const ld = [
+  {
+    '@context': 'https://schema.org', '@type': 'Article',
+    headline: d.title, description: d.description,
+    image: [new URL(u(d.coverImage), Astro.site).toString()],
+    datePublished: d.publishedAt.toISOString(),
+    dateModified: (d.updatedAt || d.publishedAt).toISOString(),
+    author: { '@type': 'Organization', name: d.author },
+    publisher: { '@type': 'Organization', name: 'OpenOMG' },
+    mainEntityOfPage: absUrl,
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: new URL(u(''), Astro.site).toString() },
+      { '@type': 'ListItem', position: 2, name: categoryName(d.category), item: new URL(u(d.category + '/'), Astro.site).toString() },
+      { '@type': 'ListItem', position: 3, name: d.title, item: absUrl },
+    ],
+  },
+];
+---
+<Base title={d.title} description={d.description} image={d.coverImage} type="article" publishedAt={d.publishedAt} updatedAt={d.updatedAt || d.publishedAt} jsonLd={ld}>
+  <div data-viewed={`articles/${a.id}`}>
+    <nav class="crumbs" aria-label="面包屑">
+      <a href={u('')}>首页</a><span>›</span>
+      <a href={u(d.category + '/')}>{categoryName(d.category)}</a><span>›</span>
+      <span>{d.title}</span>
+    </nav>
+    <header class="article-head">
+      <span class="chip">{categoryName(d.category)}</span>
+      <h1>{d.title}</h1>
+      <p class="desc">{d.description}</p>
+      <div class="article-meta">
+        <span>{d.author}</span>
+        <span>发布于 {fmtDate(d.publishedAt)}</span>
+        {d.updatedAt && <span>更新于 {fmtDate(d.updatedAt)}</span>}
+        <span>约 {minutes} 分钟阅读</span>
+      </div>
+    </header>
+    <figure style="margin:0">
+      <div class="cover"><img src={u(d.coverImage)} alt={d.coverAlt} fetchpriority="high" width="1200" height="675" /></div>
+      <figcaption class="credit">封面图片：{d.imageCredit}（{d.imageLicense}）</figcaption>
+    </figure>
+    <ActButtons type="article" id={a.id} title={d.title} href={`articles/${a.id}/`} cover={d.coverImage} kind={categoryName(d.category)} />
+    <div class="article-body">
+      <Content />
+    </div>
+    {d.keyPoints.length > 0 && (
+      <aside class="keypoints">
+        <h3>核心要点</h3>
+        <ul>{d.keyPoints.map((k) => <li>{k}</li>)}</ul>
+      </aside>
+    )}
+    {d.tags.length > 0 && (
+      <div class="tags-row">
+        {d.tags.map((t) => <a href={u(`tags/${encodeURIComponent(t)}/`)}>#{t}</a>)}
+      </div>
+    )}
+    <div class="refs">
+      <h3>资料来源与参考</h3>
+      <ul>
+        <li>主要来源：<a href={d.sourceUrl} target="_blank" rel="noopener nofollow">{d.sourceName}</a></li>
+        {d.references.map((r) => <li><a href={r.url} target="_blank" rel="noopener nofollow">{r.title}</a></li>)}
+      </ul>
+      <p>发现内容有误？欢迎通过<a href={u('feedback/')}>内容纠错</a>告诉我们。</p>
+    </div>
+    <nav class="act-row" aria-label="上一篇下一篇" style="justify-content:space-between">
+      {prev ? <a class="act-btn" href={u(`articles/${prev.id}/`)}>← 上一篇：{prev.data.title}</a> : <span></span>}
+      {next ? <a class="act-btn" href={u(`articles/${next.id}/`)}>下一篇：{next.data.title} →</a> : <span></span>}
+    </nav>
+    {relatedFill.length > 0 && (
+      <section class="section">
+        <div class="section-head"><h2>相关推荐</h2></div>
+        <div class="grid c4">{relatedFill.map((x) => <ArticleCard a={x} />)}</div>
+      </section>
+    )}
+    <RandomBand />
+  </div>
+</Base>

@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { u } from '../../utils/site';
+import videosData from '../../data/videos.json';
+
+const counts = new Map<string, number>();
+const bump = (t: string) => counts.set(t, (counts.get(t) || 0) + 1);
+for (const a of await getCollection('articles', ({ data }) => data.status === 'published')) a.data.tags.forEach(bump);
+for (const f of await getCollection('facts', ({ data }) => data.status === 'published')) f.data.tags.forEach(bump);
+for (const r of await getCollection('records', ({ data }) => data.status === 'published')) r.data.tags.forEach(bump);
+for (const v of (videosData as any[]).filter((x) => x.status === 'published')) (v.tags || []).forEach(bump);
+const tags = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+---
+<Base title="标签聚合｜OpenOMG" description="按标签浏览 OpenOMG 的文章、视频、趣味知识与世界之最。">
+  <nav class="crumbs" aria-label="面包屑"><a href={u('')}>首页</a><span>›</span><span>标签</span></nav>
+  <div class="cat-hero">
+    <span class="chip">Tags</span>
+    <h1>标签聚合</h1>
+    <p>从感兴趣的话题出发，跨栏目发现更多内容。</p>
+  </div>
+  <div class="tags-row" style="margin-top:22px">
+    {tags.map(([t, n]) => <a href={u(`tags/${encodeURIComponent(t)}/`)}>#{t}（{n}）</a>)}
+  </div>
+</Base>

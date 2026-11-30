@@ -1,0 +1,22 @@
+---
+import { u } from '../utils/site';
+interface Props {
+  type: string; id: string; title: string; href: string; cover?: string; kind?: string; shareTitle?: string;
+}
+const { type, id, title, href, cover = '', kind = '', shareTitle } = Astro.props;
+const abs = new URL(u(href), Astro.site).toString();
+---
+<div class="act-row">
+  <button class="act-btn" data-fav-type={type} data-fav-id={id} data-fav-title={title} data-fav-href={href} data-fav-cover={cover} data-fav-kind={kind} aria-label="收藏这篇内容">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 21l-7-4.6L5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+    <span data-fav-label>收藏</span>
+  </button>
+  <button class="act-btn" data-share data-share-url={abs} data-share-title={shareTitle || title} aria-label="分享这篇内容">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+    <span data-share-label>分享</span>
+  </button>
+  <a class="act-btn" href={u('discover/')}>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>
+    随机发现
+  </a>
+</div>

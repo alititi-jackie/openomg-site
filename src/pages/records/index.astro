@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import RandomBand from '../../components/RandomBand.astro';
+import { u, fmtDate } from '../../utils/site';
+const records = (await getCollection('records', ({ data }) => data.status === 'published'))
+  .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+---
+<Base title="世界之最｜OpenOMG Records" description="有可靠资料支持的世界之最：超级工程、巨型机械、自然与建筑纪录。每条纪录都注明核实日期与来源。">
+  <nav class="crumbs" aria-label="面包屑"><a href={u('')}>首页</a><span>›</span><span>世界之最</span></nav>
+  <div class="cat-hero">
+    <span class="chip">World Records</span>
+    <h1>世界之最</h1>
+    <p>只收录有可靠来源支持的纪录，并注明核实日期。纪录会被刷新，我们会持续更新。</p>
+  </div>
+  <div class="grid c3" style="margin-top:20px">
+    {records.map((r) => (
+      <article class="card">
+        <a class="thumb" href={u(`records/${r.id}/`)}><img src={u(r.data.coverImage)} alt={r.data.coverAlt} loading="lazy" width="640" height="360" /></a>
+        <div class="body">
+          <div><span class="tag-chip">{r.data.category}</span></div>
+          <h3><a href={u(`records/${r.id}/`)}>{r.data.title}</a></h3>
+          <p class="desc">{r.data.recordValue}｜{r.data.holder}</p>
+          <div class="foot"><span>核实于 {r.data.verifiedDate}</span></div>
+        </div>
+      </article>
+    ))}
+  </div>
+  <RandomBand />
+</Base>

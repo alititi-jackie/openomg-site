@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import VideoCard from '../../components/VideoCard.astro';
+import FactCard from '../../components/FactCard.astro';
+import { u } from '../../utils/site';
+import videosData from '../../data/videos.json';
+
+export async function getStaticPaths() {
+  const tagSet = new Set<string>();
+  const articles = await getCollection('articles', ({ data }) => data.status === 'published');
+  articles.forEach((a) => a.data.tags.forEach((t) => tagSet.add(t)));
+  const facts = await getCollection('facts', ({ data }) => data.status === 'published');
+  facts.forEach((f) => f.data.tags.forEach((t) => tagSet.add(t)));
+  const records = await getCollection('records', ({ data }) => data.status === 'published');
+  records.forEach((r) => r.data.tags.forEach((t) => tagSet.add(t)));
+  const videos = (videosData as any[]).filter((x) => x.status === 'published');
+  videos.forEach((v) => (v.tags || []).forEach((t: string) => tagSet.add(t)));
+  return [...tagSet].map((tag) => ({
+    params: { tag },
+    props: {
+      tag,
+      articles: articles.filter((a) => a.data.tags.includes(tag)),
+      facts: facts.filter((f) => f.data.tags.includes(tag)),
+      records: records.filter((r) => r.data.tags.includes(tag)),
+      videos: videos.filter((v) => (v.tags || []).includes(tag)),
+    },
+  }));
+}
+const { tag, articles, facts, records, videos } = Astro.props;
+---
+<Base title={`#${tag}｜OpenOMG`} description={`OpenOMG 上与「${tag}」相关的文章、视频与知识内容。`}>
+  <nav class="crumbs" aria-label="面包屑"><a href={u('')}>首页</a><span>›</span><a href={u('tags/')}>标签</a><span>›</span><span>#{tag}</span></nav>
+  <div class="cat-hero"><span class="chip">Tag</span><h1>#{tag}</h1><p>与「{tag}」相关的全部内容。</p></div>
+  {articles.length > 0 && (
+    <section class="section"><div class="section-head"><h2>文章</h2></div>
+      <div class="grid c4">{articles.map((a: any) => <ArticleCard a={a} />)}</div></section>
+  )}
+  {videos.length > 0 && (
+    <section class="section"><div class="section-head"><h2>视频</h2></div>
+      <div class="grid c3">{videos.map((v: any) => <VideoCard v={v} />)}</div></section>
+  )}
+  {records.length > 0 && (
+    <section class="section"><div class="section-head"><h2>世界之最</h2></div>
+      <div class="grid c3">{records.map((r: any) => (
+        <article class="card">
+          <a class="thumb" href={u(`records/${r.id}/`)}><img src={u(r.data.coverImage)} alt={r.data.coverAlt} loading="lazy" width="640" height="360" /></a>
+          <div class="body"><h3><a href={u(`records/${r.id}/`)}>{r.data.title}</a></h3>
+          <p class="desc">{r.data.recordValue}｜{r.data.holder}</p></div>
+        </article>))}
+      </div></section>
+  )}
+  {facts.length > 0 && (
+    <section class="section"><div class="section-head"><h2>趣味知识</h2></div>
+      <div class="facts-strip">{facts.map((f: any) => <FactCard f={f} />)}</div></section>
+  )}
+</Base>

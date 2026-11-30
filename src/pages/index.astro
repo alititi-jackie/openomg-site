@@ -24,7 +24,7 @@ const facts = (await getCollection('facts', ({ data }) => data.status === 'publi
 const factsShown = facts.slice(0, 3);
 const factsPool = facts.map((f) => ({ id: f.id, title: f.data.title, summary: f.data.summary, source: f.data.sourceName }));
 const byCat = (slug: string) => articles.filter((a) => a.data.category === slug).slice(0, 4);
-const homeCats = ['amazing', 'nature', 'technology', 'engineering', 'culture', 'innovations'];
+const homeCats = ['amazing', 'nature', 'technology'];
 const siteLd = [
   { '@context': 'https://schema.org', '@type': 'Organization', name: 'OpenOMG', url: 'https://openomg.com/', slogan: 'Open the World. Say OMG!' },
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'OpenOMG', url: 'https://openomg.com/', inLanguage: 'zh-CN' },

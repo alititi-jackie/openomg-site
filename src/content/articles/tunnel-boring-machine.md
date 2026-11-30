@@ -1,7 +1,7 @@
 ---
 title: "隧道掘进机如何穿越地下？一台在地底造隧道的移动工厂"
 description: "盾构机和隧道掘进机一边切削岩层、一边拼装隧道壁，每天在地下推进十几米。它如何在看不见前方的情况下，沿着设计路线分毫不差地穿行？"
-category: engineering
+category: technology
 tags: ["盾构机", "隧道", "工程"]
 coverImage: "images/articles/tunnel-boring-machine.webp"
 coverAlt: "隧道掘进机巨大的圆形刀盘"

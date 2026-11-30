@@ -38,7 +38,7 @@
     "originalTitle": "MEGA Bucket Wheel Excavators in Action",
     "description": "Mega Machines 频道的实拍合辑：世界上最大的陆地机械之一——斗轮挖掘机如何一轮一轮啃食矿山，一天挖走一座小山。",
     "sourceName": "Mega Machines Channel", "channelId": "", "sourceUrl": "https://www.youtube.com/watch?v=jU0G6PvqOhU",
-    "thumbnail": "images/videos/bucket-wheel-excavator.webp", "category": "engineering",
+    "thumbnail": "images/videos/bucket-wheel-excavator.webp", "category": "technology",
     "tags": ["挖掘机", "矿山", "巨型机械"], "duration": "9:43", "publishedAt": "2026-11-25", "addedAt": "2026-11-29",
     "aspectRatio": "16:9", "isShort": false, "embeddable": true, "featured": false,
     "relatedArticles": ["bucket-wheel-excavator"], "status": "published", "lastCheckedAt": "2026-11-29"
@@ -49,7 +49,7 @@
     "originalTitle": "The living bridges of Meghalaya",
     "description": "印度梅加拉亚邦的卡西族人把橡胶榕的气生根引入空心树干，引导它们跨越河流——一座桥要生长几十年，却能使用几百年。",
     "sourceName": "Abiezer Coppe", "channelId": "", "sourceUrl": "https://www.youtube.com/watch?v=HWHSrE5bq1U",
-    "thumbnail": "images/videos/living-root-bridge.webp", "category": "culture",
+    "thumbnail": "images/videos/living-root-bridge.webp", "category": "amazing",
     "tags": ["树根桥", "印度", "传统智慧"], "duration": "4:34", "publishedAt": "2026-11-24", "addedAt": "2026-11-29",
     "aspectRatio": "16:9", "isShort": false, "embeddable": true, "featured": false,
     "relatedArticles": ["living-root-bridges"], "status": "published", "lastCheckedAt": "2026-11-29"
@@ -60,7 +60,7 @@
     "originalTitle": "Ancient Underground City Discovered in Turkey | Cities of the Underworld",
     "description": "HISTORY 频道探访土耳其德林库尤地下城：十几层深的地下空间里有居室、学校、酒窖和通风井，古人为何要把整座城市藏进地下？",
     "sourceName": "HISTORY", "channelId": "", "sourceUrl": "https://www.youtube.com/watch?v=9lCxDgCd7dc",
-    "thumbnail": "images/videos/derinkuyu-underground-city.webp", "category": "culture",
+    "thumbnail": "images/videos/derinkuyu-underground-city.webp", "category": "amazing",
     "tags": ["地下城", "土耳其", "古代建筑"], "duration": "10:21", "publishedAt": "2026-11-23", "addedAt": "2026-11-29",
     "aspectRatio": "16:9", "isShort": false, "embeddable": true, "featured": false,
     "relatedArticles": ["derinkuyu-underground-city"], "status": "published", "lastCheckedAt": "2026-11-29"
@@ -82,7 +82,7 @@
     "originalTitle": "Gigantic Tunnel Drilling Machines | Men and Machines | Free Documentary",
     "description": "Free Documentary 出品：跟随巨型隧道掘进机深入地下，看它如何一边切削岩层、一边拼装隧道管片，在城市下方悄无声息地穿行。",
     "sourceName": "Free Documentary", "channelId": "", "sourceUrl": "https://www.youtube.com/watch?v=E1UNZNQzmFs",
-    "thumbnail": "images/videos/tunnel-boring-machine.webp", "category": "engineering",
+    "thumbnail": "images/videos/tunnel-boring-machine.webp", "category": "technology",
     "tags": ["盾构机", "隧道", "工程"], "duration": "46:25", "publishedAt": "2026-11-21", "addedAt": "2026-11-29",
     "aspectRatio": "16:9", "isShort": false, "embeddable": true, "featured": false,
     "relatedArticles": ["tunnel-boring-machine"], "status": "published", "lastCheckedAt": "2026-11-29"
@@ -93,7 +93,7 @@
     "originalTitle": "SPLASH! Spectacular Ship Launch Compilation (30+ Launches in One Video!)",
     "description": "ShipTV 合辑：大型船舶从船台侧滑入水的瞬间，巨浪、倾斜与欢呼——为什么新船下水要搞得这么惊心动魄？看完再读我们的下水原理文章。",
     "sourceName": "ShipTV - Schiffskanal", "channelId": "", "sourceUrl": "https://www.youtube.com/watch?v=_i0r2kg6ysE",
-    "thumbnail": "images/videos/ship-launch-splash.webp", "category": "engineering",
+    "thumbnail": "images/videos/ship-launch-splash.webp", "category": "technology",
     "tags": ["船舶", "下水", "造船"], "duration": "9:38", "publishedAt": "2026-11-20", "addedAt": "2026-11-29",
     "aspectRatio": "16:9", "isShort": false, "embeddable": true, "featured": false,
     "relatedArticles": ["ship-launching"], "status": "published", "lastCheckedAt": "2026-11-29"

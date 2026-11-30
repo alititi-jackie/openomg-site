@@ -1,7 +1,7 @@
 ---
 title: "巨型斗轮挖掘机：一天能挖出一座小山的陆地巨兽"
 description: "高约 96 米、长约 220 米、自重上万吨——斗轮挖掘机是人类造出的最大的陆地车辆之一。它的斗轮转一圈，就能挖走几十吨土石。"
-category: engineering
+category: technology
 tags: ["挖掘机", "矿山", "巨型机械"]
 coverImage: "images/articles/bucket-wheel-excavator.webp"
 coverAlt: "加茨韦勒露天矿中的巨型斗轮挖掘机"

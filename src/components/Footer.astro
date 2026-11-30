@@ -1,42 +1,18 @@
 ---
 import Logo from './Logo.astro';
-import { ARTICLE_CATEGORIES } from '../data/site';
 import { u, SITE_SLOGAN_EN, SITE_SLOGAN_CN } from '../utils/site';
 ---
 <footer class="site-footer">
   <div class="footer-in">
     <div class="footer-brand">
       <Logo light />
-      <p>OpenOMG（惊奇世界）是一个全球精彩内容发现平台，汇聚真实新鲜事、奇闻趣事、自然奇观、科技发现、工业奇观与人文故事。</p>
+      <p>OpenOMG（惊奇世界）是一个全球精彩内容发现平台，汇聚真实新鲜事、奇闻趣事、自然奇观、科技发现与人文故事。</p>
       <p style="color:#FFB52E;font-weight:700">{SITE_SLOGAN_EN}<br />{SITE_SLOGAN_CN}</p>
     </div>
-    <div>
-      <h4>栏目导航</h4>
-      {ARTICLE_CATEGORIES.map((c) => <a href={u(c.slug + '/')}>{c.name}</a>)}
-      <a href={u('videos/')}>精彩视频</a>
-      <a href={u('facts/')}>趣味知识</a>
-      <a href={u('records/')}>世界之最</a>
-    </div>
-    <div>
-      <h4>关于本站</h4>
-      <a href={u('about/')}>关于我们</a>
-      <a href={u('contact/')}>联系我们</a>
-      <a href={u('feedback/')}>内容纠错</a>
-      <a href={u('copyright/')}>版权声明</a>
-      <a href={u('privacy/')}>隐私政策</a>
-      <a href={u('terms/')}>使用条款</a>
-    </div>
-    <div>
-      <h4>更多</h4>
-      <a href={u('discover/')}>随机发现</a>
-      <a href={u('tags/')}>标签聚合</a>
-      <a href={u('favorites/')}>我的收藏</a>
-      <a href={u('rss.xml')}>RSS 订阅</a>
-      <a href={u('sitemap-index.xml')}>Sitemap</a>
-      <a href="https://go.openaa.com/" target="_blank" rel="noopener">Go.OpenAA</a>
-      <a href="https://openaa.com/" target="_blank" rel="noopener">OpenAA.com</a>
-      <a href="https://opendtv.com/" target="_blank" rel="noopener">OpenDTV.com</a>
-    </div>
+    <nav class="footer-nav" aria-label="页脚导航">
+      <a href={u('about/')}>关于本站</a>
+      <a href={u('more/')}>更多</a>
+    </nav>
   </div>
   <div class="footer-bottom">
     © 2026 OpenOMG.com. All rights reserved.　<span class="slogan">{SITE_SLOGAN_EN}</span>

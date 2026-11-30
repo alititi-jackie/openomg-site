@@ -162,10 +162,19 @@ button{font-family:inherit;cursor:pointer}
 
 /* ---------- footer ---------- */
 .site-footer{background:var(--dark);color:#C9CEDA;margin-top:56px}
-.footer-in{max-width:1240px;margin:0 auto;padding:44px 20px 26px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+.footer-in{max-width:1240px;margin:0 auto;padding:44px 20px 26px;display:grid;grid-template-columns:1.5fr 1fr;gap:30px}
 .site-footer h4{color:#fff;font-size:15px;margin:0 0 12px}
 .site-footer a{display:block;padding:4px 0;font-size:14px;color:#C9CEDA}
 .site-footer a:hover{color:var(--brand)}
+.footer-nav{display:flex;gap:30px;align-items:flex-start;padding-top:8px}
+.footer-nav a{font-size:16px;font-weight:700;color:#fff;padding:4px 0}
+.footer-nav a:hover{color:var(--brand)}
+.hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 8px}
+.hub-card{display:block;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+.hub-card b{display:block;font-size:16px;color:var(--ink);margin-bottom:4px}
+.hub-card span{font-size:13.5px;color:var(--ink-2);line-height:1.55;display:block}
+.hub-card:hover{border-color:var(--brand)}
+@media(max-width:640px){.hub-grid{grid-template-columns:1fr}}
 .footer-brand p{font-size:14px;color:#9AA1B5;max-width:300px}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:18px 20px;text-align:center;font-size:13px;color:#8B93A7}
 .footer-bottom .slogan{color:var(--brand);font-weight:700}

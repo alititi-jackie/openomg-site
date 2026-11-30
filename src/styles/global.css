@@ -175,6 +175,14 @@ button{font-family:inherit;cursor:pointer}
 .hub-card span{font-size:13.5px;color:var(--ink-2);line-height:1.55;display:block}
 .hub-card:hover{border-color:var(--brand)}
 @media(max-width:640px){.hub-grid{grid-template-columns:1fr}}
+.acc{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:10px 0}
+.acc summary{cursor:pointer;list-style:none;padding:15px 18px;font-size:16px;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:'+';color:var(--brand-dark);font-size:21px;font-weight:800;line-height:1}
+.acc[open ] summary::after{content:'−'}
+.acc-body{padding:2px 18px 14px;border-top:1px solid var(--line)}
+.acc-body h3{font-size:15.5px;margin:14px 0 4px;color:var(--ink)}
+.acc-body p{margin:7px 0}
 .footer-brand p{font-size:14px;color:#9AA1B5;max-width:300px}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:18px 20px;text-align:center;font-size:13px;color:#8B93A7}
 .footer-bottom .slogan{color:var(--brand);font-weight:700}

@@ -1,20 +1,84 @@
 ---
 import Info from '../layouts/Info.astro';
+import { CONTACT_EMAIL} from '../utils/site';
 ---
-<Info title="关于本站｜OpenOMG" description="OpenOMG（惊奇世界）是独立的全球精彩内容发现及知识分享平台。联系我们、内容纠错、版权声明、隐私政策与使用条款都在这里。" crumb="关于本站">
-  <p>OpenOMG（中文品牌名：惊奇世界）是一个独立的全球精彩内容发现及知识分享平台。我们的品牌口号是：Open the World. Say OMG!——打开世界，发现惊奇。</p>
-  <h2>我们做什么</h2>
-  <p>我们从全球可靠来源中发现、核实并独立整理那些令人惊叹的内容：真实奇闻、自然奇观、科学发现、超级工程、人文故事、创意设计与精彩视频。每篇内容都注明资料来源，图片逐张核查授权，视频通过官方播放器合法嵌入。</p>
-  <h2>我们的原则</h2>
-  <p>真实、有趣、有知识价值、令人惊叹。不发布虚假新闻，不虚构事实，不复制他人文章，不使用未经授权的图片与视频。如果内容有误，我们欢迎纠错并及时更正。</p>
-  <h2>与 OpenAA 生态的关系</h2>
-  <p>OpenOMG 是独立品牌，与综合生活信息平台 OpenAA.com、视频门户 OpenDTV.com 定位不同、内容独立：OpenAA 关注生活信息与服务，OpenDTV 关注视频观看与影视导航，OpenOMG 专注于全球惊奇发现与知识内容。</p>
-  <h2>本站信息</h2>
-  <div class="hub-grid">
-    <a class="hub-card" href="/contact/"><b>联系我们</b><span>内容合作、建议与一般咨询，欢迎邮件联系。</span></a>
-    <a class="hub-card" href="/feedback/"><b>内容纠错</b><span>发现内容有误？告诉我们，核实后及时更正。</span></a>
-    <a class="hub-card" href="/copyright/"><b>版权声明</b><span>图片与视频的授权说明，以及内容删除申请。</span></a>
-    <a class="hub-card" href="/privacy/"><b>隐私政策</b><span>我们如何收集、使用与保护你的信息。</span></a>
-    <a class="hub-card" href="/terms/"><b>使用条款</b><span>使用本站之前，请先了解这些基本规则。</span></a>
-  </div>
+<Info title="关于本站｜OpenOMG" description="OpenOMG（惊奇世界）是独立的全球精彩内容发现及知识分享平台。联系我们、内容纠错、版权声明与使用条款都在这里。" crumb="关于本站">
+<p>OpenOMG（中文品牌名：惊奇世界）是一个独立的全球精彩内容发现及知识分享平台。我们的品牌口号是：Open the World. Say OMG!——打开世界，发现惊奇。</p>
+<h2>我们做什么</h2>
+<p>我们从全球可靠来源中发现、核实并独立整理那些令人惊叹的内容：真实奇闻、自然奇观、科学发现、超级工程、人文故事、创意设计与精彩视频。每篇内容都注明资料来源，图片逐张核查授权，视频通过官方播放器合法嵌入。</p>
+<h2>我们的原则</h2>
+<p>真实、有趣、有知识价值、令人惊叹。不发布虚假新闻，不虚构事实，不复制他人文章，不使用未经授权的图片与视频。如果内容有误，我们欢迎纠错并及时更正。</p>
+<h2>本站信息</h2>
+
+<details class="acc" id="contact">
+<summary>联系我们</summary>
+<div class="acc-body">
+<p>欢迎通过电子邮件与我们联系：</p>
+<p style="font-size:19px"><strong><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></strong></p>
+<h3>联系事项</h3>
+<p>内容纠错请注明文章网址与错误之处；版权相关请注明权利证明与涉及的内容链接；合作与建议请简单说明来意。我们会在合理时间内回复。</p>
+<p>如需删除或更正涉及您的内容，请参阅<a href="#copyright" data-open-acc="copyright">版权声明</a>中的删除申请说明。</p>
+</div>
+</details>
+
+<details class="acc" id="feedback">
+<summary>内容纠错</summary>
+<div class="acc-body">
+<p>OpenOMG 坚持内容真实准确，但仍可能出现疏漏。如果您发现任何事实错误、数据过时、图片或视频问题，请告诉我们。</p>
+<h3>如何反馈</h3>
+<p>发送邮件至 <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('')}`}>{CONTACT_EMAIL}</a>，请包含：</p>
+<p>1）出问题的页面网址；2）错误的具体位置与内容；3）您认为正确的信息及依据（如有）。</p>
+<p>我们核实后会尽快更正，并在必要时更新文章的更新时间。感谢每一位帮助我们把内容做得更准确的读者。</p>
+</div>
+</details>
+
+<details class="acc" id="copyright">
+<summary>版权声明</summary>
+<div class="acc-body">
+<p>OpenOMG 是独立的全球精彩内容发现及知识分享平台。站内文章基于可靠公开资料独立整理撰写，不复制他人受版权保护的完整文章。</p>
+<h3>图片与视频</h3>
+<p>站内图片优先选用公共领域或开放授权（如 Creative Commons）资源，并逐张标注来源与许可；引用资料、图片及视频的权利归相应权利人所有。第三方视频通过官方播放器（如 YouTube 嵌入播放器）提供观看，我们不下载、不转载、不重新上传他人视频。</p>
+<h3>删除与更正申请</h3>
+<p>如果您认为站内任何内容侵犯了您的权利，或存在事实错误，请发送邮件至 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>，注明：涉及内容的页面网址、您的权利证明或错误说明。我们核实后会及时处理，包括更正、替换或删除相关内容。</p>
+<h3>本站内容的转载</h3>
+<p>本站原创整理文字欢迎在注明出处并链接原文的前提下合理引用；禁止整篇复制转载。图片与视频请遵循其原始许可与权利人要求。</p>
+</div>
+</details>
+
+<details class="acc" id="terms">
+<summary>使用条款</summary>
+<div class="acc-body">
+<p>最后更新：2026 年 11 月。访问与使用 OpenOMG（openomg.com）即表示你同意以下条款。</p>
+<h3>内容用途</h3>
+<p>本站内容（文章、知识、纪录与视频介绍）仅供一般信息与学习参考。我们尽力保证信息准确并注明来源与核实日期，但不保证所有内容在任何时点都绝对无误；世界纪录、数据与事实可能随时间变化，请以权威来源的最新发布为准。</p>
+<h3>知识产权</h3>
+<p>本站原创整理内容的权利归 OpenOMG 所有；第三方图片、视频与资料的权利归其权利人所有，详见<a href="#copyright" data-open-acc="copyright">版权声明</a>。</p>
+<h3>外部链接</h3>
+<p>本站包含指向第三方网站的链接（资料来源、视频原页等），我们不对第三方网站的内容与可用性负责。</p>
+<h3>责任限制</h3>
+<p>在法律允许的范围内，OpenOMG 不对因使用本站内容而产生的任何直接或间接损失承担责任。</p>
+</div>
+</details>
+
+<script is:inline>
+(function () {
+function openFromHash() {
+var id = (location.hash || '').slice(1);
+if (!id) return;
+var d = document.getElementById(id);
+if (d && d.tagName === 'DETAILS') {
+d.open = true;
+setTimeout(function () { d.scrollIntoView({ block: 'start'});}, 60);
+}
+}
+document.addEventListener('click', function (e) {
+var a = e.target.closest? e.target.closest('[data-open-acc]'): null;
+if (!a) return;
+var d = document.getElementById(a.getAttribute('data-open-acc'));
+if (d) { d.open = true;}
+});
+openFromHash();
+window.addEventListener('hashchange', openFromHash);
+})();
+</script>
 </Info>

@@ -88,7 +88,7 @@ const ld = [
         <li>主要来源：<a href={d.sourceUrl} target="_blank" rel="noopener nofollow">{d.sourceName}</a></li>
         {d.references.map((r) => <li><a href={r.url} target="_blank" rel="noopener nofollow">{r.title}</a></li>)}
       </ul>
-      <p>发现内容有误？欢迎通过<a href={u('feedback/')}>内容纠错</a>告诉我们。</p>
+      <p>发现内容有误？欢迎通过<a href={u('about/') + '#feedback'}>内容纠错</a>告诉我们。</p>
     </div>
     <nav class="act-row" aria-label="上一篇下一篇" style="justify-content:space-between">
       {prev ? <a class="act-btn" href={u(`articles/${prev.id}/`)}>← 上一篇：{prev.data.title}</a> : <span></span>}

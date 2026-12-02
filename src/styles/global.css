@@ -13,12 +13,12 @@ body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 ::selection{background:var(--brand);color:#151922}
 
 /* ---------- header ---------- */
 .site-header{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.header-in{display:flex;align-items:center;gap:22px;height:var(--header-h);max-width:1240px;margin:0 auto;padding:0 20px}
+.header-in{display:flex;align-items:center;gap:22px;height:var(--header-h);max-width:1040px;margin:0 auto;padding:0 20px}
 .logo{display:flex;align-items:center;gap:9px;flex:none}
 .logo svg{display:block}
 .main-nav{display:flex;gap:4px;margin:0 auto}
@@ -174,7 +174,7 @@ button{font-family:inherit;cursor:pointer}
 
 /* ---------- footer ---------- */
 .site-footer{background:var(--dark);color:#C9CEDA;margin-top:56px}
-.footer-in{max-width:1240px;margin:0 auto;padding:44px 20px 26px;display:grid;grid-template-columns:1.5fr 1fr;gap:30px}
+.footer-in{max-width:1040px;margin:0 auto;padding:44px 20px 26px;display:grid;grid-template-columns:1.5fr 1fr;gap:30px}
 .site-footer h4{color:#fff;font-size:15px;margin:0 0 12px}
 .site-footer a{display:block;padding:4px 0;font-size:14px;color:#C9CEDA}
 .site-footer a:hover{color:var(--brand)}

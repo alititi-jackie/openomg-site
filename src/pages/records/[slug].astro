@@ -14,7 +14,7 @@ const d = r.data;
 const { Content } = await render(r);
 ---
 <Base title={d.title} description={d.description} image={d.coverImage} type="article" publishedAt={d.publishedAt}>
-  <div data-viewed={`records/${r.id}`}>
+  <div class="article-page" data-viewed={`records/${r.id}`}>
     <nav class="crumbs" aria-label="面包屑">
       <a href={u('')}>首页</a><span>›</span><a href={u('records/')}>世界之最</a><span>›</span><span>{d.title}</span>
     </nav>
@@ -26,7 +26,7 @@ const { Content } = await render(r);
         <span>纪录：{d.recordValue}</span><span>保持者：{d.holder}</span><span>核实日期：{d.verifiedDate}</span>
       </div>
     </header>
-    <figure style="margin:0">
+    <figure class="cover-fig">
       <div class="cover"><img src={u(d.coverImage)} alt={d.coverAlt} fetchpriority="high" width="1200" height="675" /></div>
       <figcaption class="credit">图片：{d.imageCredit}（{d.imageLicense}）</figcaption>
     </figure>

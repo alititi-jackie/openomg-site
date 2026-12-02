@@ -141,6 +141,20 @@ button{font-family:inherit;cursor:pointer}
 .tags-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .tags-row a{background:#fff;border:1px solid var(--line);padding:5px 13px;border-radius:999px;font-size:13.5px}
 .tags-row a:hover{border-color:var(--brand)}
+/* 文章页阅读列统一 960px 居中（封面/标题/正文/要点/来源同宽对齐） */
+.article-page .article-head{max-width:960px;margin-left:auto;margin-right:auto}
+.article-page .cover-fig{max-width:960px;margin:0 auto}
+.article-page .act-row{max-width:960px;margin-left:auto;margin-right:auto}
+.article-page .article-body{max-width:960px;margin-left:auto;margin-right:auto}
+.article-page .keypoints{max-width:960px;margin-left:auto;margin-right:auto}
+.article-page .tags-row{max-width:960px;margin-left:auto;margin-right:auto}
+.article-page .refs{max-width:960px;margin-left:auto;margin-right:auto}
+/* 图片灯箱：点击放大 */
+.article-page .cover img,.article-page .article-body img{cursor:zoom-in}
+.lb{position:fixed;inset:0;background:rgba(8,10,14,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:300;padding:24px;cursor:zoom-out}
+.lb img{max-width:94vw;max-height:86vh;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lb-cap{color:#d6dae3;font-size:14px;margin-top:14px;max-width:90vw;text-align:center}
+.lb-x{position:absolute;top:14px;right:18px;background:none;border:none;color:#fff;font-size:30px;line-height:1;cursor:pointer;padding:6px}
 
 /* ---------- listing ---------- */
 .cat-hero{background:var(--dark);color:#fff;border-radius:var(--radius);padding:30px 30px 26px;margin:24px 0 8px}

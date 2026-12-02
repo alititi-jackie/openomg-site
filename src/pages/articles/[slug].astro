@@ -45,7 +45,7 @@ const ld = [
 ];
 ---
 <Base title={d.title} description={d.description} image={d.coverImage} type="article" publishedAt={d.publishedAt} updatedAt={d.updatedAt || d.publishedAt} jsonLd={ld}>
-  <div data-viewed={`articles/${a.id}`}>
+  <div class="article-page" data-viewed={`articles/${a.id}`}>
     <nav class="crumbs" aria-label="面包屑">
       <a href={u('')}>首页</a><span>›</span>
       <a href={u(d.category + '/')}>{categoryName(d.category)}</a><span>›</span>
@@ -63,7 +63,7 @@ const ld = [
         <span>约 {minutes} 分钟阅读</span>
       </div>
     </header>
-    <figure style="margin:0">
+    <figure class="cover-fig">
       <div class="cover"><img src={u(d.coverImage)} alt={d.coverAlt} fetchpriority="high" width="1200" height="675" /></div>
       <figcaption class="credit">封面图片：{d.imageCredit}（{d.imageLicense}）</figcaption>
     </figure>

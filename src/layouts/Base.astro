@@ -93,5 +93,50 @@ const p = Astro.props;
         bt.addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
       })();
     </script>
+    <script is:inline>
+      /* 图片灯箱：文章/纪录页点图放大 */
+      (function () {
+        var imgs = document.querySelectorAll('.article-page .cover img, .article-page .article-body img');
+        if (!imgs.length) return;
+        var lb = null;
+        function onKey(e) { if (e.key === 'Escape') close(); }
+        function close() {
+          if (!lb) return;
+          lb.remove(); lb = null;
+          document.body.style.overflow = '';
+          removeEventListener('keydown', onKey);
+        }
+        function open(img) {
+          close();
+          lb = document.createElement('div');
+          lb.className = 'lb';
+          lb.setAttribute('role', 'dialog');
+          lb.setAttribute('aria-label', '图片放大查看');
+          var big = document.createElement('img');
+          big.src = img.currentSrc || img.src;
+          big.alt = img.alt || '';
+          lb.appendChild(big);
+          if (img.alt) {
+            var cap = document.createElement('div');
+            cap.className = 'lb-cap';
+            cap.textContent = img.alt;
+            lb.appendChild(cap);
+          }
+          var x = document.createElement('button');
+          x.className = 'lb-x';
+          x.type = 'button';
+          x.setAttribute('aria-label', '关闭');
+          x.textContent = '✕';
+          lb.appendChild(x);
+          lb.addEventListener('click', close);
+          document.body.appendChild(lb);
+          document.body.style.overflow = 'hidden';
+          addEventListener('keydown', onKey);
+        }
+        imgs.forEach(function (img) {
+          img.addEventListener('click', function () { open(img); });
+        });
+      })();
+    </script>
   </body>
 </html>

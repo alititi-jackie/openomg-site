@@ -19,6 +19,7 @@ keyPoints:
   - "树龄估计800年以上，但猴面包树没有可靠年轮，确切年龄很难测定"
   - "物种被IUCN列为濒危：森林变农田后，幼苗很难在牲畜和干旱中活下来"
 publishedAt: 2026-11-30
+verifiedDate: "2026-12-03"
 status: published
 ---
 

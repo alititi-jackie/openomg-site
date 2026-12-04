@@ -19,6 +19,7 @@ keyPoints:
   - "两处天坑让阳光照进洞内，地下长出了丛林，还有一条地下河"
   - "1990年被当地人发现，2009年才由英国考察队完成首次测量"
 publishedAt: 2026-11-30
+verifiedDate: "2026-12-03"
 status: published
 ---
 

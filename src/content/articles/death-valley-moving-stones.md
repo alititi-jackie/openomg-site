@@ -19,6 +19,7 @@ keyPoints:
   - "推石头的冰片只有几毫米厚，靠微风就能漂移，石头每分钟只挪动几米"
   - "2014 年 8 月发表于《PLOS ONE》的论文是人类首次目击并记录石头移动"
 publishedAt: 2026-11-30
+verifiedDate: "2026-12-03"
 status: published
 ---
 

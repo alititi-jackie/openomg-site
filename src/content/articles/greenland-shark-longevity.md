@@ -19,6 +19,7 @@ keyPoints:
   - "28 条雌鲨中最大的一条体长 502 厘米，估算年龄 392±120 岁"
   - "它们每年只长约 1 厘米，雌鲨要到约 150 岁才性成熟"
 publishedAt: 2026-11-30
+verifiedDate: "2026-12-03"
 status: published
 ---
 

@@ -1,6 +1,8 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import VideoCard from '../../../components/VideoCard.astro';
+import ArticleCard from '../../../components/ArticleCard.astro';
 import ActButtons from '../../../components/ActButtons.astro';
 import RandomBand from '../../../components/RandomBand.astro';
 import { categoryName } from '../../../data/site';
@@ -15,14 +17,32 @@ const { v, all } = Astro.props;
 const related = all.filter((x) => x.stableId !== v.stableId && x.category === v.category).slice(0, 3);
 const relatedFill = related.length >= 2 ? related : [...related, ...all.filter((x) => x.stableId !== v.stableId && x.category !== v.category)].slice(0, 3);
 const absUrl = new URL(u(`videos/watch/${v.stableId}/`), Astro.site).toString();
+const isoDuration = (s: any): string | undefined => {
+  if (!s) return undefined;
+  const p = String(s).split(':').map((x) => parseInt(x, 10) || 0);
+  let h = 0, m = 0, sec = 0;
+  if (p.length === 3) { h = p[0]; m = p[1]; sec = p[2]; }
+  else if (p.length === 2) { m = p[0]; sec = p[1]; }
+  else { sec = p[0] || 0; }
+  if (!h && !m && !sec) return undefined;
+  return 'PT' + (h ? h + 'H' : '') + (m ? m + 'M' : '') + (sec || (!h && !m) ? sec + 'S' : '');
+};
+const durIso = isoDuration(v.duration);
 const ld = {
   '@context': 'https://schema.org', '@type': 'VideoObject',
   name: v.title, description: v.description,
   thumbnailUrl: [new URL(u(v.thumbnail), Astro.site).toString()],
   uploadDate: v.publishedAt,
+  ...(durIso ? { duration: durIso } : {}),
   embedUrl: `https://www.youtube-nocookie.com/embed/${v.videoId}`,
   url: absUrl,
 };
+const relArtIds: string[] = Array.isArray(v.relatedArticles) ? v.relatedArticles : [];
+const relArts = relArtIds.length
+  ? (await getCollection('articles', ({ data }) => data.status === 'published'))
+      .filter((x) => relArtIds.includes(x.id))
+      .sort((x, y) => relArtIds.indexOf(x.id) - relArtIds.indexOf(y.id))
+  : [];
 ---
 <Base title={v.title} description={v.description} image={v.thumbnail} type="video.other" jsonLd={ld}>
   <div data-viewed={`videos/${v.stableId}`}>
@@ -34,7 +54,7 @@ const ld = {
       <h1 style="font-size:30px">{v.title}</h1>
       <p class="desc">{v.description}</p>
       <div class="article-meta">
-        <span>来源频道：{v.sourceName}</span>
+        <span>来源频道：{v.channelUrl ? <a href={v.channelUrl} target="_blank" rel="noopener nofollow">{v.sourceName}</a> : v.sourceName}</span>
         {v.duration && <span>时长 {v.duration}</span>}
         <span>发布于 {fmtDate(v.publishedAt)}</span>
       </div>
@@ -49,6 +69,12 @@ const ld = {
     <ActButtons type="video" id={v.stableId} title={v.title} href={`videos/watch/${v.stableId}/`} cover={v.thumbnail} kind="视频" />
     {v.tags && v.tags.length > 0 && (
       <div class="tags-row">{v.tags.map((t: string) => <a href={u(`tags/${encodeURIComponent(t)}/`)}>#{t}</a>)}</div>
+    )}
+    {relArts.length > 0 && (
+      <section class="section">
+        <div class="section-head"><h2>相关文章</h2></div>
+        <div class="grid c3">{relArts.map((x) => <ArticleCard a={x} />)}</div>
+      </section>
     )}
     {relatedFill.length > 0 && (
       <section class="section">

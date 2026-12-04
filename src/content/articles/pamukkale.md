@@ -19,6 +19,7 @@ keyPoints:
   - "17处温泉水温在35°C到100°C之间，沉积已持续至少几十万年"
   - "1988年与山顶的希拉波利斯古城一起列入世界文化与自然双遗产"
 publishedAt: 2026-11-30
+verifiedDate: "2026-12-03"
 status: published
 ---
 

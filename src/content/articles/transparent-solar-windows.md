@@ -18,6 +18,8 @@ keyPoints:
   - "目前全透明方案的转换效率约在 1%-10% 区间，低于传统光伏板"
   - "它的优势在面积：高层建筑的外墙与窗户面积远大于屋顶"
 publishedAt: 2026-11-17
+updatedAt: 2026-12-04
+verifiedDate: "2026-12-03"
 status: published
 ---
 

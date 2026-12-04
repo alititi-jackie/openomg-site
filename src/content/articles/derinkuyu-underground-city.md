@@ -18,6 +18,8 @@ keyPoints:
   - "估计可容纳约 20,000 人及牲畜、粮食长期生活"
   - "通道设有可从内侧推动的巨型圆石门，紧急时可逐层封闭"
 publishedAt: 2026-11-18
+updatedAt: 2026-12-04
+verifiedDate: "2026-12-03"
 status: published
 ---
 

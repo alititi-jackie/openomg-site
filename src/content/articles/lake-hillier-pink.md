@@ -19,6 +19,7 @@ keyPoints:
   - "2022年极端降雨稀释了盐度，湖水褪成蓝灰色"
   - "专家估计随着蒸发让盐度回升，粉色可能在5到10年内慢慢回来"
 publishedAt: 2026-11-30
+verifiedDate: "2026-12-03"
 status: published
 ---
 

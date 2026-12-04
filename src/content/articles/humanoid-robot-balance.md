@@ -19,6 +19,8 @@ keyPoints:
   - "新一代机器人用全身控制与强化学习，被推搡时能像人一样垫步恢复"
   - "脚底力传感器、IMU 与关节扭矩感知共同构成机器人的「平衡感」"
 publishedAt: 2026-11-24
+updatedAt: 2026-12-04
+verifiedDate: "2026-12-03"
 status: published
 ---
 

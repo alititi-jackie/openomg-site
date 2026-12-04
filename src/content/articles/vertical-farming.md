@@ -18,6 +18,8 @@ keyPoints:
   - "LED 光谱按作物定制，生菜等叶菜一年可收十几茬"
   - "最大成本是电力：它适合高附加值叶菜，不适合主粮作物"
 publishedAt: 2026-11-16
+updatedAt: 2026-12-04
+verifiedDate: "2026-12-03"
 status: published
 ---
 

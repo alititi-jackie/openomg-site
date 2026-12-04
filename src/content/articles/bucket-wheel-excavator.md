@@ -19,6 +19,8 @@ keyPoints:
   - "它靠 12 条履带缓慢移动，最高速度只有约 0.6 公里/小时"
   - "整机只需约 5 名操作人员，却要外接高压电网供电"
 publishedAt: 2026-11-22
+updatedAt: 2026-12-04
+verifiedDate: "2026-12-03"
 featured: true
 status: published
 ---

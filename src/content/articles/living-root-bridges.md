@@ -18,6 +18,8 @@ keyPoints:
   - "一座桥通常要 15-30 年才能承重，使用寿命可达数百年"
   - "最著名的双层根桥位于诺格里亚特村，雨季河流暴涨时仍可通行"
 publishedAt: 2026-11-19
+updatedAt: 2026-12-04
+verifiedDate: "2026-12-03"
 status: published
 ---
 

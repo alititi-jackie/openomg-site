@@ -18,6 +18,7 @@ keyPoints:
   - "着陆区位于南极-艾特肯盆地——月球最大、最古老的撞击盆地"
   - "这是人类历史上首次从月球背面采样返回"
 publishedAt: 2026-11-28
+verifiedDate: "2026-12-03"
 status: published
 ---
 

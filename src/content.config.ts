@@ -20,6 +20,7 @@ const articles = defineCollection({
     keyPoints: z.array(z.string()).default([]),
     publishedAt: z.coerce.date(),
     updatedAt: z.coerce.date().optional(),
+    verifiedDate: z.string().optional(),
     featured: z.boolean().default(false),
     hero: z.number().optional(),
     todayOmg: z.boolean().default(false),

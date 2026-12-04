@@ -18,6 +18,8 @@ keyPoints:
   - "中小型船常用气囊下水：把充气橡胶气囊垫在船底滚动入水"
   - "下水前要精确计算滑道坡度、潮位、阻力与船体强度"
 publishedAt: 2026-11-20
+updatedAt: 2026-12-04
+verifiedDate: "2026-12-03"
 status: published
 ---
 

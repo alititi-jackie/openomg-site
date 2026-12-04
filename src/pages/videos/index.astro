@@ -2,9 +2,21 @@
 import Base from '../../layouts/Base.astro';
 import VideoCard from '../../components/VideoCard.astro';
 import RandomBand from '../../components/RandomBand.astro';
+import { ARTICLE_CATEGORIES, categoryName } from '../../data/site';
 import { u } from '../../utils/site';
 import videosData from '../../data/videos.json';
-const videos = (videosData as any[]).filter((v) => v.status === 'published');
+
+const durSec = (s: any): number => {
+  if (!s) return 0;
+  const p = String(s).split(':').map((x) => parseInt(x, 10) || 0);
+  if (p.length === 3) return p[0] * 3600 + p[1] * 60 + p[2];
+  if (p.length === 2) return p[0] * 60 + p[1];
+  return p[0] || 0;
+};
+const videos = (videosData as any[])
+  .filter((v) => v.status === 'published')
+  .sort((a, b) => String(b.publishedAt ?? '').localeCompare(String(a.publishedAt ?? '')));
+const usedCats = ARTICLE_CATEGORIES.filter((c) => videos.some((v) => v.category === c.slug));
 ---
 <Base title="精彩视频｜OpenOMG Videos" description="全球精选精彩视频：自然奇观、超级工程、科学发现与人文故事，全部来自可信机构与官方频道，站内独立详情页观看。">
   <nav class="crumbs" aria-label="面包屑"><a href={u('')}>首页</a><span>›</span><span>精彩视频</span></nav>
@@ -13,8 +25,63 @@ const videos = (videosData as any[]).filter((v) => v.status === 'published');
     <h1>精彩视频</h1>
     <p>来自科研机构、博物馆、官方媒体与制造企业的精选视频，每条都有独立详情页和中文介绍。点击封面进入详情页观看，不离开本站。</p>
   </div>
-  <div class="grid c3" style="margin-top:20px">
-    {videos.map((v) => <VideoCard v={v} />)}
+  <div class="sort-row" role="group" aria-label="按分类筛选" id="vFilters">
+    <span class="lbl">分类：</span>
+    <button class="sort-btn on" type="button" data-cat="all">全部</button>
+    {usedCats.map((c) => <button class="sort-btn" type="button" data-cat={c.slug}>{c.name}</button>)}
+    <span class="lbl" style="margin-left:auto">排序：</span>
+    <select id="vSort" class="vsort" aria-label="视频排序">
+      <option value="new">最新发布</option>
+      <option value="long">时长最长</option>
+      <option value="short">时长最短</option>
+    </select>
+    <span class="lbl" id="vCount">共 {videos.length} 条</span>
   </div>
+  <div class="grid c3" style="margin-top:20px" id="vGrid">
+    {videos.map((v) => (
+      <div class="vitem" data-cat={v.category} data-dur={durSec(v.duration)} data-date={v.publishedAt || ''}>
+        <VideoCard v={v} />
+      </div>
+    ))}
+  </div>
+  <p id="vEmpty" class="vempty" hidden>这个分类下暂时还没有视频。</p>
   <RandomBand />
+  <script is:inline>
+    (function () {
+      var grid = document.getElementById('vGrid');
+      if (!grid) return;
+      var items = Array.prototype.slice.call(grid.querySelectorAll('.vitem'));
+      var btns = document.querySelectorAll('#vFilters [data-cat]');
+      var sortSel = document.getElementById('vSort');
+      var count = document.getElementById('vCount');
+      var empty = document.getElementById('vEmpty');
+      var cat = 'all';
+      function apply() {
+        var mode = sortSel.value;
+        var sorted = items.slice().sort(function (a, b) {
+          if (mode === 'long') return (+b.dataset.dur) - (+a.dataset.dur);
+          if (mode === 'short') return (+a.dataset.dur) - (+b.dataset.dur);
+          return String(b.dataset.date).localeCompare(String(a.dataset.date));
+        });
+        sorted.forEach(function (el) { grid.appendChild(el); });
+        var n = 0;
+        items.forEach(function (el) {
+          var show = cat === 'all' || el.dataset.cat === cat;
+          el.hidden = !show;
+          if (show) n++;
+        });
+        if (count) count.textContent = '共 ' + n + ' 条';
+        if (empty) empty.hidden = n > 0;
+      }
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          btns.forEach(function (x) { x.classList.remove('on'); });
+          b.classList.add('on');
+          cat = b.dataset.cat;
+          apply();
+        });
+      });
+      sortSel.addEventListener('change', apply);
+    })();
+  </script>
 </Base>

@@ -19,6 +19,7 @@ keyPoints:
   - "疯狗浪毫无征兆，2007年以来已有多名游客在此丧生"
   - "入口警示灯分黄、橙、红三级，红灯时只能停留在观景区域"
 publishedAt: 2026-11-30
+verifiedDate: "2026-12-03"
 status: published
 ---
 

@@ -18,6 +18,7 @@ keyPoints:
   - "在极端安静中，人会清晰听见心跳、呼吸甚至血液流动声"
   - "失去声音反射参照后，很多人会出现方向感混乱与不适"
 publishedAt: 2026-11-25
+verifiedDate: "2026-12-03"
 status: published
 ---
 

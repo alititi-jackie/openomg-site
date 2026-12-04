@@ -19,6 +19,7 @@ keyPoints:
   - "成因与安第斯山地形、湖面暖湿气流和夜间低空急流的共同作用有关"
   - "它被吉尼斯世界纪录列为全球闪电最密集的地点"
 publishedAt: 2026-11-26
+verifiedDate: "2026-12-03"
 status: published
 ---
 

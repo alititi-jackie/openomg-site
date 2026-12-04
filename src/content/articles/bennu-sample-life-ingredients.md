@@ -19,6 +19,7 @@ keyPoints:
   - "DNA 与 RNA 使用的 5 种碱基（腺嘌呤、鸟嘌呤、胞嘧啶、胸腺嘧啶、尿嘧啶）全部检出"
   - "氨基酸左右手比例接近 1:1，说明地球生命的「左手偏好」可能不是陨石带来的"
 publishedAt: 2026-11-30
+verifiedDate: "2026-12-03"
 status: published
 ---
 

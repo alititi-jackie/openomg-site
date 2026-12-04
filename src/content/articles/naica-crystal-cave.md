@@ -18,6 +18,7 @@ keyPoints:
   - "最大石膏晶体长约 11 米、重达数十吨，在地下水中生长了数十万年"
   - "洞内温度接近 58°C、湿度 90% 以上，人不穿防护服只能停留约 10 分钟"
 publishedAt: 2026-11-27
+verifiedDate: "2026-12-03"
 featured: true
 todayOmg: true
 status: published

@@ -19,6 +19,7 @@ keyPoints:
   - "6.5 米主镜由 18 块镀金铍镜面拼成，展开精度以纳米计"
   - "它还能分析系外行星大气成分，寻找水、甲烷等分子信号"
 publishedAt: 2026-11-23
+verifiedDate: "2026-12-03"
 status: published
 ---
 

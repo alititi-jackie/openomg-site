@@ -19,6 +19,7 @@ keyPoints:
   - "发光是一种防御反应：受到惊扰时亮起，吓退或暴露捕食者"
   - "蓝眼泪大爆发通常与水温、营养盐和藻类大量繁殖有关"
 publishedAt: 2026-11-29
+verifiedDate: "2026-12-03"
 featured: true
 hero: 2
 todayOmg: false

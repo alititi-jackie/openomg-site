@@ -18,6 +18,8 @@ keyPoints:
   - "激光导向系统实时纠偏，几公里长的隧道贯通误差可控制在厘米级"
   - "大型掘进机直径可达 17 米以上，整机长逾百米、重数千吨"
 publishedAt: 2026-11-21
+updatedAt: 2026-12-04
+verifiedDate: "2026-12-03"
 status: published
 ---
 

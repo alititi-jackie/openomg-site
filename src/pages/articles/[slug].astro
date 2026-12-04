@@ -18,11 +18,17 @@ export async function getStaticPaths() {
 }
 const { a, prev, next, all } = Astro.props;
 const d = a.data;
-const { Content } = await render(a);
+const { Content, headings } = await render(a);
+const toc = (headings || []).filter((h) => h.depth === 2 || h.depth === 3);
 const minutes = readingMinutes(a.body || '');
 const related = all.filter((x) => x.id !== a.id && x.data.category === d.category).slice(0, 4);
 const relatedFill = related.length >= 2 ? related : [...related, ...all.filter((x) => x.id !== a.id && x.data.category !== d.category)].slice(0, 4);
 const absUrl = new URL(u(`articles/${a.id}/`), Astro.site).toString();
+const shareLinks = [
+  { name: '微博', url: `https://service.weibo.com/share/share.php?url=${encodeURIComponent(absUrl)}&title=${encodeURIComponent(d.title)}` },
+  { name: 'Facebook', url: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(absUrl)}` },
+  { name: 'X', url: `https://twitter.com/intent/tweet?url=${encodeURIComponent(absUrl)}&text=${encodeURIComponent(d.title)}` },
+];
 const ld = [
   {
     '@context': 'https://schema.org', '@type': 'Article',
@@ -45,6 +51,7 @@ const ld = [
 ];
 ---
 <Base title={d.title} description={d.description} image={d.coverImage} type="article" publishedAt={d.publishedAt} updatedAt={d.updatedAt || d.publishedAt} jsonLd={ld}>
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
   <div class="article-page" data-viewed={`articles/${a.id}`}>
     <nav class="crumbs" aria-label="面包屑">
       <a href={u('')}>首页</a><span>›</span>
@@ -60,6 +67,7 @@ const ld = [
         <span>{d.author}</span>
         <span>发布于 {fmtDate(d.publishedAt)}</span>
         {d.updatedAt && <span>更新于 {fmtDate(d.updatedAt)}</span>}
+        {d.verifiedDate && <span>核实于 {fmtDate(d.verifiedDate)}</span>}
         <span>约 {minutes} 分钟阅读</span>
       </div>
     </header>
@@ -68,8 +76,11 @@ const ld = [
       <figcaption class="credit">封面图片：{d.imageCredit}（{d.imageLicense}）</figcaption>
     </figure>
     <ActButtons type="article" id={a.id} title={d.title} href={`articles/${a.id}/`} cover={d.coverImage} kind={categoryName(d.category)} />
-    <div class="article-body">
-      <Content />
+    <div class="share-row" aria-label="分享到社交平台">
+      <span class="lbl">分享：</span>
+      {shareLinks.map((s) => <a class="act-btn" href={s.url} target="_blank" rel="noopener nofollow">{s.name}</a>)}
+      <button class="act-btn" type="button" id="copyLinkBtn" data-url={absUrl}><span id="copyLinkLabel">复制链接</span></button>
+      <span class="share-hint">微信分享：复制链接后粘贴到微信即可</span>
     </div>
     {d.keyPoints.length > 0 && (
       <aside class="keypoints">
@@ -77,6 +88,17 @@ const ld = [
         <ul>{d.keyPoints.map((k) => <li>{k}</li>)}</ul>
       </aside>
     )}
+    {toc.length >= 3 && (
+      <nav class="toc" aria-label="本文目录">
+        <h3>本文目录</h3>
+        <ul>
+          {toc.map((h) => <li class={h.depth === 3 ? 'lv3' : ''}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+        </ul>
+      </nav>
+    )}
+    <div class="article-body">
+      <Content />
+    </div>
     {d.tags.length > 0 && (
       <div class="tags-row">
         {d.tags.map((t) => <a href={u(`tags/${encodeURIComponent(t)}/`)}>#{t}</a>)}
@@ -102,4 +124,28 @@ const ld = [
     )}
     <RandomBand />
   </div>
+  <script is:inline>
+    (function () {
+      var bar = document.getElementById('readProgress');
+      if (bar) {
+        var onScroll = function () {
+          var h = document.documentElement;
+          var max = h.scrollHeight - h.clientHeight;
+          var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+          bar.style.width = Math.min(100, Math.max(0, p * 100)) + '%';
+        };
+        addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
+      var btn = document.getElementById('copyLinkBtn');
+      if (btn && navigator.clipboard) {
+        btn.addEventListener('click', function () {
+          navigator.clipboard.writeText(btn.dataset.url || location.href).then(function () {
+            var label = document.getElementById('copyLinkLabel');
+            if (label) { var old = label.textContent; label.textContent = '已复制，去微信粘贴分享'; setTimeout(function () { label.textContent = old; }, 2000); }
+          });
+        });
+      }
+    })();
+  </script>
 </Base>

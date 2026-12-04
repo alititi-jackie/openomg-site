@@ -1,26 +1,158 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { getCatalog } from '../data/catalog';
+import { ARTICLE_CATEGORIES, categoryName } from '../data/site';
 import { u } from '../utils/site';
+
 const catalog = await getCatalog();
+const catNames: Record<string, string> = Object.fromEntries(ARTICLE_CATEGORIES.map((c) => [c.slug, c.name]));
+
+/* ---------- 每日惊喜：与首页「今日惊奇」完全相同的日期种子算法与 featured 池（照抄 index.astro 口径） ---------- */
+const articles = (await getCollection('articles', ({ data }) => data.status === 'published'))
+  .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+const featured = articles.filter((a) => a.data.featured);
+const used = new Set<string>();
+const take = (a: any) => {
+  if (a && !used.has(a.id)) { used.add(a.id); return a; }
+  return null;
+};
+const heroMarked = articles
+  .filter((a) => typeof a.data.hero === 'number')
+  .sort((a, b) => (a.data.hero as number) - (b.data.hero as number));
+const heroPool = heroMarked.length ? heroMarked : featured;
+take(heroPool[0] || articles[0]);
+const heroSide: any[] = [];
+for (const a of [...heroPool.slice(1), ...articles]) {
+  const t = take(a);
+  if (t) heroSide.push(t);
+  if (heroSide.length >= 2) break;
+}
+const dayIdx = Math.floor(Date.now() / 86400000);
+const seedPool = featured.length ? featured : articles;
+let today: any = null;
+for (let i = 0; i < seedPool.length; i++) {
+  const t = take(seedPool[(dayIdx + i) % seedPool.length]);
+  if (t) { today = t; break; }
+}
+if (!today) {
+  for (const a of articles) {
+    const t = take(a);
+    if (t) { today = t; break; }
+  }
+}
 ---
-<Base title="随机发现｜OpenOMG" description="随机打开一篇 OpenOMG 的精彩内容：世界之大，无奇不有。" noindex={true}>
-  <div class="random-band" style="margin-top:40px">
-    <h2>随机发现 · Surprise Me!</h2>
-    <p>正在为你从 {catalog.length} 条内容中随机挑选一篇…</p>
-    <p><a class="btn" href={u('')}>先回首页逛逛</a></p>
+<Base title="随机发现｜OpenOMG" description="随机打开一篇 OpenOMG 的精彩内容：世界之大，无奇不有。每天还有一份全站相同的每日惊喜。" noindex={true}>
+  <div class="cat-hero">
+    <span class="chip">Surprise Me</span>
+    <h1>随机发现</h1>
+    <p>从 {catalog.length} 条内容里随机挑一条给你：文章、视频、冷知识、世界之最，点到哪条算哪条。选个主题，或者直接开抽。</p>
   </div>
-  <script type="application/json" id="catalog" set:html={JSON.stringify(catalog)} />
+
+  {today && (
+    <section class="section" aria-label="每日惊喜">
+      <div class="today-band">
+        <div>
+          <div class="k">每日惊喜 · Daily Surprise</div>
+          <h2>{today.data.title}</h2>
+          <p>{today.data.description}</p>
+          <a class="btn" href={u(`articles/${today.id}/`)}>打开今日惊喜</a>
+        </div>
+        <img src={u(today.data.coverImage)} alt={today.data.coverAlt} loading="lazy" width="680" height="425" />
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-label="随机抽一条">
+    <div class="sort-row" role="group" aria-label="按主题随机" id="discThemes">
+      <span class="lbl">主题：</span>
+      <button class="sort-btn on" type="button" data-theme="all">全部</button>
+      {ARTICLE_CATEGORIES.map((c) => <button class="sort-btn" type="button" data-theme={`cat:${c.slug}`}>{c.name}</button>)}
+      <button class="sort-btn" type="button" data-theme="type:video">视频</button>
+      <button class="sort-btn" type="button" data-theme="type:fact">知识</button>
+      <button class="sort-btn" type="button" data-theme="type:record">纪录</button>
+    </div>
+    <div id="discResult" class="disc-result" aria-live="polite">
+      <p class="vempty" style="text-align:center">正在为你挑选…</p>
+    </div>
+    <div class="disc-actions">
+      <button class="btn" type="button" id="discNext">换一个</button>
+    </div>
+  </section>
+
+  <script type="application/json" id="discPool" set:html={JSON.stringify(catalog)} />
+  <script type="application/json" id="discCats" set:html={JSON.stringify(catNames)} />
   <script is:inline define:vars={{ base: u('') }}>
     (function () {
-      var catalog = JSON.parse(document.getElementById('catalog').textContent);
-      var viewed = [];
-      try { viewed = JSON.parse(localStorage.getItem('openomg-viewed-v1')) || []; } catch (e) {}
-      var keys = viewed.map(function (v) { return v; });
-      var fresh = catalog.filter(function (x) { return keys.indexOf(x.type + 's/' + x.id) < 0 && keys.indexOf(x.href.replace(/\/$/, '')) < 0; });
-      var pool = fresh.length ? fresh : catalog;
-      var pick = pool[Math.floor(Math.random() * pool.length)];
-      if (pick) location.replace(base + pick.href);
+      var pool = JSON.parse(document.getElementById('discPool').textContent);
+      var catNames = JSON.parse(document.getElementById('discCats').textContent);
+      var box = document.getElementById('discResult');
+      var nextBtn = document.getElementById('discNext');
+      var themeBtns = document.querySelectorAll('#discThemes [data-theme]');
+      if (!pool.length || !box || !nextBtn) return;
+      var theme = 'all';
+
+      function load(key, store) {
+        try { return JSON.parse(store.getItem(key)) || []; } catch (e) { return []; }
+      }
+      function save(key, store, val) {
+        try { store.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+      function inTheme(x) {
+        if (theme === 'all') return true;
+        if (theme.indexOf('cat:') === 0) return x.cat === theme.slice(4);
+        if (theme.indexOf('type:') === 0) return x.type === theme.slice(5);
+        return true;
+      }
+      function candidates() { return pool.filter(inTheme); }
+      function pick() {
+        var cands = candidates();
+        if (!cands.length) { box.innerHTML = '<p class="vempty" style="text-align:center">这个主题下暂时还没有内容，换个主题试试。</p>'; return; }
+        var viewed = load('openomg-viewed-v1', localStorage);
+        var shown = load('openomg-discover-shown-v1', sessionStorage);
+        var fresh = cands.filter(function (x) { return viewed.indexOf(x.key) < 0 && shown.indexOf(x.key) < 0; });
+        if (!fresh.length) {
+          /* 本主题已展示过的先重置，再尽量避开已看内容；池子抽完才允许重复 */
+          var candKeys = cands.map(function (x) { return x.key; });
+          shown = shown.filter(function (k) { return candKeys.indexOf(k) < 0; });
+          fresh = cands.filter(function (x) { return viewed.indexOf(x.key) < 0; });
+          if (!fresh.length) fresh = cands;
+        }
+        var item = fresh[Math.floor(Math.random() * fresh.length)];
+        if (shown.indexOf(item.key) < 0) shown.push(item.key);
+        save('openomg-discover-shown-v1', sessionStorage, shown);
+        render(item);
+      }
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function render(x) {
+        var kindLabel = x.cat && catNames[x.cat] ? catNames[x.cat] : x.kind;
+        var href = base + x.href;
+        var media = x.cover
+          ? '<a class="thumb" href="' + href + '"><img src="' + base + x.cover + '" alt="' + esc(x.title) + '" loading="lazy" width="640" height="360"></a>'
+          : '<a class="disc-ph" href="' + href + '">' + esc(x.kind) + '</a>';
+        box.classList.add('fading');
+        setTimeout(function () {
+          box.innerHTML =
+            '<article class="card disc-card">' + media +
+            '<div class="body"><div><span class="tag-chip">' + esc(kindLabel) + '</span></div>' +
+            '<h3><a href="' + href + '">' + esc(x.title) + '</a></h3>' +
+            '<p class="desc">' + esc(x.desc) + '</p>' +
+            '<div class="foot"><a class="btn" href="' + href + '">去看看 →</a></div></div></article>';
+          box.classList.remove('fading');
+        }, 160);
+      }
+      themeBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          themeBtns.forEach(function (x) { x.classList.remove('on'); });
+          b.classList.add('on');
+          theme = b.dataset.theme;
+          pick();
+        });
+      });
+      nextBtn.addEventListener('click', pick);
+      pick();
     })();
   </script>
 </Base>

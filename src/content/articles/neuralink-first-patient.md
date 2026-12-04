@@ -19,6 +19,8 @@ keyPoints:
   - "术后约一个月大批电极丝回缩脱落，Neuralink 靠改进算法把性能救了回来"
   - "截至 2026 年 11 月全球已有 30 多人植入，但仍属早期试验，能做的目前主要是移动光标"
 publishedAt: 2026-11-30
+updatedAt: 2026-12-04
+verifiedDate: "2026-12-03"
 status: published
 ---
 

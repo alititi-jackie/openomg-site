@@ -19,6 +19,7 @@ keyPoints:
   - "它直径约 1600 光年，却聚集了数亿倍太阳质量的恒星，亮度远超模型预期"
   - "上一任纪录保持者是红移 13.2 的 JADES-GS-z13-0，对应大爆炸后约 3.25 亿年"
 publishedAt: 2026-11-30
+verifiedDate: "2026-12-03"
 status: published
 ---
 

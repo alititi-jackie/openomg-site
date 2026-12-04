@@ -1,7 +1,7 @@
 ---
 title: "垂直农场：把农田叠进楼房里，一年收获十几茬"
 description: "没有阳光和土壤，蔬菜在 LED 灯光下层层生长：垂直农场用水只有传统农业的百分之几，代价是电费。它会是城市农业的未来吗？"
-category: technology
+category: innovations
 tags: ["垂直农场", "农业科技", "城市"]
 coverImage: "images/articles/vertical-farming.webp"
 coverAlt: "垂直农场内层层叠叠的绿叶蔬菜与 LED 灯光"

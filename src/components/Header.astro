@@ -26,8 +26,6 @@ const isOn = (href: string) => href === '/' ? path === '/' : path.startsWith(hre
   <nav class="mobile-nav" aria-label="手机导航">
     <div class="row">
       {NAV.map((n) => <a href={u(n.href)} class={isOn(n.href) ? 'on' : ''}>{n.label}</a>)}
-      <a href={u('facts/')}>知识</a>
-      <a href={u('records/')}>世界之最</a>
     </div>
   </nav>
 </header>

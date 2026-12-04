@@ -1,7 +1,7 @@
 ---
 title: "时速 603 公里，车上坐着 49 个人：L0 系磁悬浮的纪录保持了十年"
 description: "2015 年 4 月 21 日，日本山梨实验线上，7 节编组的 L0 系磁悬浮列车载着 49 名员工跑出 603 公里/小时，创下吉尼斯认证的铁路速度世界纪录。技术早就成熟了，但它要跑的中央新干线却迟迟开不了工。"
-category: technology
+category: engineering
 tags: ["磁悬浮", "高速列车", "日本"]
 coverImage: "images/articles/l0-maglev.webp"
 coverAlt: "在山梨实验线上运行的 L0 系磁悬浮列车"

@@ -2,6 +2,7 @@
 title: "沙漠里这口「地狱之门」，烧了半个世纪还没熄"
 description: "土库曼斯坦卡拉库姆沙漠里的达尔瓦扎天然气坑直径 60 到 70 米、深约 30 米，自 1971 年前后燃起就没熄过。当年点火的人以为几周就能烧完。"
 category: amazing
+hero: 1
 tags: ["土库曼斯坦", "天然气", "沙漠"]
 coverImage: "images/articles/darvaza-gas-crater.webp"
 coverAlt: "夜幕下燃烧的达尔瓦扎天然气坑，坑壁和坑底布满火点"

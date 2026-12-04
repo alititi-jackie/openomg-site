@@ -1,7 +1,7 @@
 ---
 title: "一根叶片 153 米：海上风机长到 26 兆瓦，样机先立在了陆地上"
 description: "东方电气 26 兆瓦机组叶轮直径 310 米、扫风面积约 7.7 万平方米，相当于 11 个足球场；明阳 20 兆瓦机组已经下海，18 兆瓦机组 2026 年在广东阳江批量投运。风机越长越大，背后的账怎么算？"
-category: technology
+category: engineering
 tags: ["风力发电", "海上风电", "清洁能源"]
 coverImage: "images/articles/largest-wind-turbine.webp"
 coverAlt: "波罗的海上的海上风电场"

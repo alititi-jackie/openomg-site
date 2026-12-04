@@ -1,7 +1,7 @@
 ---
 title: "人形机器人如何保持平衡？从「零力矩点」到全身控制"
 description: "走路对人类是本能，对机器人却是最难的课题之一：双足行走本质上是不断向前摔倒又及时接住自己。这篇文章拆解机器人保持平衡的三层技术。"
-category: technology
+category: innovations
 tags: ["机器人", "人形机器人", "AI"]
 coverImage: "images/articles/humanoid-robot-balance.webp"
 coverAlt: "正在站立的人形机器人 SURENA III"

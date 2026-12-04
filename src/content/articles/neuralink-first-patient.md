@@ -1,7 +1,7 @@
 ---
 title: "第一个把芯片装进大脑的人：他用意念下棋、打游戏，也经历了电极脱落"
 description: "2024 年 1 月，瘫痪多年的诺兰·阿博成为 Neuralink 的第一位植入者：64 根电极丝、1024 个电极。他用意念创下过光标控制的世界纪录，也在术后一个月遭遇大批电极丝回缩。"
-category: technology
+category: innovations
 tags: ["脑机接口", "Neuralink", "医疗科技"]
 coverImage: "images/articles/neuralink-first-patient.webp"
 coverAlt: "马斯克在发布会上介绍 Neuralink 脑机接口计划"

@@ -1,5 +1,5 @@
 ---
-import { u } from '../utils/site';
+import { u, fmtDate } from '../utils/site';
 interface Props { v: any; eager?: boolean }
 const { v, eager = false } = Astro.props;
 ---
@@ -12,6 +12,6 @@ const { v, eager = false } = Astro.props;
   </a>
   <div class="body">
     <h3><a href={u(`videos/watch/${v.stableId}/`)}>{v.title}</a></h3>
-    <div class="foot"><span>{v.sourceName}</span></div>
+    <div class="foot"><span>{v.sourceName}</span>{v.publishedAt && <span style="margin-left:auto">{fmtDate(v.publishedAt)}</span>}</div>
   </div>
 </article>

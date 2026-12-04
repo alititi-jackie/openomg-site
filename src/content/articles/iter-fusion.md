@@ -1,7 +1,8 @@
 ---
 title: "1.5 亿度的火，要等到 2039 年才真正点着：ITER 拼到哪一步了"
 description: "输入 50 兆瓦、产出 500 兆瓦，Q 值做到 10——这是 ITER 的核心指标。这台 2.3 万吨、由 35 个国家拼起来的机器，原计划 2025 年点火，如今时间表已经排到了 2039 年。"
-category: technology
+category: engineering
+hero: 3
 tags: ["核聚变", "ITER", "能源"]
 coverImage: "images/articles/iter-fusion.webp"
 coverAlt: "建设中的 ITER 托卡马克装置工地，2018 年"

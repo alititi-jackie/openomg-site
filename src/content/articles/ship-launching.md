@@ -1,7 +1,7 @@
 ---
 title: "大型轮船是怎样下水的？侧滑、纵滑与气囊的力学艺术"
 description: "万吨巨轮从船台滑入水中的瞬间，浪花冲天、船身倾斜，看得人心惊肉跳。下水其实是一门精密的工程：方式选错，船会直接翻在港里。"
-category: technology
+category: engineering
 tags: ["船舶", "下水", "造船"]
 coverImage: "images/articles/ship-launching.webp"
 coverAlt: "大型船舶在造船厂侧向滑入水中激起巨浪"

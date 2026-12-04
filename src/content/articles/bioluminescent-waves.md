@@ -20,6 +20,7 @@ keyPoints:
   - "蓝眼泪大爆发通常与水温、营养盐和藻类大量繁殖有关"
 publishedAt: 2026-11-29
 featured: true
+hero: 2
 todayOmg: false
 status: published
 ---

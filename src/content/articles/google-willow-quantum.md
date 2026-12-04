@@ -1,7 +1,7 @@
 ---
 title: "5 分钟对 10 的 25 次方年：谷歌 Willow 的真正突破，其实不是速度"
 description: "105 个量子比特的 Willow 用不到 5 分钟跑完随机电路采样，谷歌估算超算需要 10 的 25 次方年。但这个题目本身没有实际用途——同篇论文里更重要的，是纠错第一次跨过了「阈值」。"
-category: technology
+category: innovations
 tags: ["量子计算", "谷歌", "芯片"]
 coverImage: "images/articles/google-willow-quantum.webp"
 coverAlt: "谷歌超导量子处理器芯片特写"

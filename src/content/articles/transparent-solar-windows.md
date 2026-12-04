@@ -1,7 +1,7 @@
 ---
 title: "会发电的窗户：透明太阳能玻璃走到哪一步了？"
 description: "如果写字楼的每一扇窗户都能发电，城市会变成什么样？透明太阳能技术正在把这个想法从实验室推向建筑外墙——但效率仍是它要闯的关。"
-category: technology
+category: innovations
 tags: ["太阳能", "玻璃", "新能源"]
 coverImage: "images/articles/transparent-solar-windows.webp"
 coverAlt: "安装在建筑上的光伏玻璃幕墙"

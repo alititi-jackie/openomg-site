@@ -19,6 +19,7 @@ keyPoints:
   - "太阳活动越强，极光带越向低纬扩张，中纬度地区也有机会看到"
 publishedAt: 2026-11-28
 verifiedDate: "2026-12-03"
+updatedAt: "2026-12-04"
 featured: true
 status: published
 ---

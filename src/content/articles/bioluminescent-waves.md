@@ -2,7 +2,7 @@
 title: "为什么海水有时会发出蓝色荧光？"
 originalTitle: "What is bioluminescence?"
 description: "夜里的海浪泛起电光蓝，不是灯光也不是污染，而是一种叫夜光藻的微生物在发光。这片「蓝眼泪」到底是怎么形成的？"
-category: nature
+category: technology
 tags: ["生物发光", "海洋", "夜光藻"]
 coverImage: "images/articles/bioluminescent-waves.webp"
 coverAlt: "夜晚港口中泛着蓝色荧光的海水"

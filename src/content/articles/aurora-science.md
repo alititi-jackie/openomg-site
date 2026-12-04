@@ -1,7 +1,7 @@
 ---
 title: "极光是怎样形成的？太阳风与地球磁场的光影秀"
 description: "极光不是天空的装饰，而是太阳风撞进地球磁场后点亮高层大气的发光秀。它的颜色、形状和出现规律，背后都有明确的物理原因。"
-category: nature
+category: technology
 tags: ["极光", "太空", "地球"]
 coverImage: "images/articles/aurora-science.webp"
 coverAlt: "冰岛米湖上空舞动的绿色极光"

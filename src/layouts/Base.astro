@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SEO from '../components/SEO.astro';
-import { u } from '../utils/site';
+import { u, SITE_NAME } from '../utils/site';
 interface Props {
   title: string;
   description: string;
@@ -15,6 +15,24 @@ interface Props {
   noindex?: boolean;
 }
 const p = Astro.props;
+// 站点级 WebSite 结构化数据（含站内搜索 SearchAction，搜索页参数为 q）
+const siteRoot = new URL(u(''), Astro.site).toString();
+const siteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${siteRoot}#website`,
+  name: SITE_NAME,
+  url: siteRoot,
+  inLanguage: 'zh-CN',
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${new URL(u('search/'), Astro.site).toString()}?q={search_term_string}`,
+    },
+    'query-input': 'required name=search_term_string',
+  },
+};
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -25,7 +43,9 @@ const p = Astro.props;
     <link rel="icon" type="image/svg+xml" href={u('favicon.svg')} />
     <link rel="apple-touch-icon" href={u('icons/apple-touch-icon.png')} />
     <link rel="alternate" type="application/rss+xml" title="OpenOMG 最新内容" href={u('rss.xml')} />
-    <meta name="theme-color" content="#151922" />
+    <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151922" media="(prefers-color-scheme: dark)" />
+    <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />
   </head>
   <body>
     <Header />

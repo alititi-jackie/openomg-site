@@ -29,8 +29,10 @@ export async function getStaticPaths() {
   }));
 }
 const { tag, articles, facts, records, videos } = Astro.props;
+// 薄标签治理：articles+facts+records 合计 ≤1 条的标签页加 noindex（页面保留、内链不受影响）
+const thinTag = articles.length + facts.length + records.length <= 1;
 ---
-<Base title={`#${tag}｜OpenOMG`} description={`OpenOMG 上与「${tag}」相关的文章、视频与知识内容。`}>
+<Base title={`#${tag}｜OpenOMG`} description={`OpenOMG 上与「${tag}」相关的文章、视频与知识内容。`} noindex={thinTag}>
   <nav class="crumbs" aria-label="面包屑"><a href={u('')}>首页</a><span>›</span><a href={u('tags/')}>标签</a><span>›</span><span>#{tag}</span></nav>
   <div class="cat-hero"><span class="chip">Tag</span><h1>#{tag}</h1><p>与「{tag}」相关的全部内容。</p></div>
   {articles.length > 0 && (

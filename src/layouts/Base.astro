@@ -46,8 +46,86 @@ const siteLd = {
     <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#151922" media="(prefers-color-scheme: dark)" />
     <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />
+    <style is:global>
+      #navProgress{position:fixed;top:0;left:0;height:3px;background:#FFB52E;width:0;opacity:0;z-index:9999;pointer-events:none;transition:width .25s ease,opacity .3s ease}
+      @media (prefers-reduced-motion: reduce){#navProgress{display:none}}
+    </style>
   </head>
   <body>
+    <div id="navProgress" aria-hidden="true"></div>
+    <script is:inline>
+      /* 顶部导航加载进度条：点击站内链接即出条，落地页补满淡出（静态站整页刷新方案） */
+      (function () {
+        var FLAG = 'omg-nav-progress';
+        var bar = document.getElementById('navProgress');
+        if (!bar) return;
+        var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var pending = false;
+        try {
+          pending = sessionStorage.getItem(FLAG) === '1';
+          if (pending) sessionStorage.removeItem(FLAG);
+        } catch (e) {}
+        if (reduce) return; /* 减动效偏好：整条不启用（CSS 也已 display:none） */
+        var timer = null, failsafe = null, width = 0;
+        function show(w) { bar.style.width = w + '%'; bar.style.opacity = '1'; }
+        function hide() {
+          bar.style.opacity = '0';
+          setTimeout(function () { bar.style.width = '0'; }, 350);
+        }
+        function stopTimers() {
+          if (timer) { clearInterval(timer); timer = null; }
+          if (failsafe) { clearTimeout(failsafe); failsafe = null; }
+        }
+        /* 落地：上一页点链接时置了标记 → 从 88% 补到 100% 后淡出；无标记不显示（首访/刷新无假条） */
+        if (pending) {
+          show(88);
+          void bar.offsetWidth;
+          requestAnimationFrame(function () {
+            show(100);
+            setTimeout(hide, 250);
+          });
+          failsafe = setTimeout(function () { stopTimers(); hide(); }, 10000);
+        }
+        function start() {
+          stopTimers();
+          width = 8;
+          show(width);
+          timer = setInterval(function () {
+            var remaining = 88 - width;
+            if (remaining <= 0.5) { width = 88; show(width); clearInterval(timer); timer = null; return; }
+            width += Math.max(0.4, remaining * 0.08);
+            if (width > 88) width = 88;
+            show(width);
+          }, 120);
+          try { sessionStorage.setItem(FLAG, '1'); } catch (e) {}
+          failsafe = setTimeout(function () { stopTimers(); hide(); }, 10000);
+        }
+        document.addEventListener('click', function (e) {
+          if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          var t = e.target;
+          var a = t && t.closest ? t.closest('a') : null;
+          if (!a) return;
+          if (a.target && a.target !== '_self') return;
+          if (a.hasAttribute('download')) return;
+          var href = a.getAttribute('href');
+          if (!href || href.charAt(0) === '#') return;
+          var url;
+          try { url = new URL(a.href); } catch (err) { return; }
+          if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+          if (url.origin !== location.origin) return;
+          if (url.pathname === location.pathname && url.search === location.search) return;
+          start();
+        }, true);
+        addEventListener('pageshow', function (e) {
+          if (e.persisted) {
+            stopTimers();
+            try { sessionStorage.removeItem(FLAG); } catch (err) {}
+            bar.style.opacity = '0';
+            bar.style.width = '0';
+          }
+        });
+      })();
+    </script>
     <Header />
     <main class="wrap">
       <slot />

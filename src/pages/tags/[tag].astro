@@ -29,12 +29,13 @@ export async function getStaticPaths() {
   }));
 }
 const { tag, articles, facts, records, videos } = Astro.props;
-// 薄标签治理：articles+facts+records 合计 ≤1 条的标签页加 noindex（页面保留、内链不受影响）
-const thinTag = articles.length + facts.length + records.length <= 1;
+// 薄标签治理：articles+facts+records+videos 合计 ≤1 条的标签页加 noindex（页面保留、内链不受影响；
+// 2026-12-04 起视频计入，与 astro.config.mjs 的 sitemap 过滤同口径，页面本身也展示视频条目）
+const thinTag = articles.length + facts.length + records.length + videos.length <= 1;
 ---
 <Base title={`#${tag}｜OpenOMG`} description={`OpenOMG 上与「${tag}」相关的文章、视频与知识内容。`} noindex={thinTag}>
   <nav class="crumbs" aria-label="面包屑"><a href={u('')}>首页</a><span>›</span><a href={u('tags/')}>标签</a><span>›</span><span>#{tag}</span></nav>
-  <div class="cat-hero"><span class="chip">Tag</span><h1>#{tag}</h1><p>与「{tag}」相关的全部内容。</p></div>
+  <div class="cat-hero"><h1>#{tag}</h1><p>与「{tag}」相关的全部内容。</p></div>
   {articles.length > 0 && (
     <section class="section"><div class="section-head"><h2>文章</h2></div>
       <div class="grid c4">{articles.map((a: any) => <ArticleCard a={a} />)}</div></section>

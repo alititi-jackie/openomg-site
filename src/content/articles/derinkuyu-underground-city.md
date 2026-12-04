@@ -2,7 +2,7 @@
 title: "德林库尤：能藏两万人的古代地下城市"
 description: "土耳其卡帕多奇亚地下 60 多米深处，有一座 18 层的地下城：居室、学校、酒窖、通风井一应俱全。它是谁建的？又是为了躲谁？"
 category: amazing
-tags: ["地下城", "土耳其", "古代建筑", "世界文化"]
+tags: ["地下城", "土耳其", "建筑", "世界文化"]
 coverImage: "images/articles/derinkuyu-underground-city.webp"
 coverAlt: "德林库尤地下城内部的通道"
 imageCredit: "Joe Wallace / Wikimedia Commons"

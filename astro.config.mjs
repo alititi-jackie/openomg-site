@@ -8,7 +8,8 @@ const SITE = process.env.SITE_URL || 'https://openomg.com';
 const BASE = process.env.BASE_PATH || '/';
 
 // ---------- 内容扫描：标签条数（治理薄标签页）+ 内容页 lastmod ----------
-// 口径：articles + facts + records 三个集合已发布条目的 tags 合并计数。
+// 口径：articles + facts + records 三个集合 + videos 已发布条目的 tags 合并计数
+// （2026-12-04 起视频计入，与 tags/[tag].astro 的 noindex 判断同口径）。
 const root = path.dirname(fileURLToPath(import.meta.url));
 
 function parseFrontmatter(file) {
@@ -62,7 +63,18 @@ for (const coll of ['articles', 'facts', 'records']) {
   }
 }
 
-// 只含 ≤1 条内容（articles+facts+records 口径）的标签页视为薄页，移出 sitemap。
+// 视频标签计入同一计数（标签页本身也展示视频条目，口径一致）。
+try {
+  const videos = JSON.parse(readFileSync(path.join(root, 'src', 'data', 'videos.json'), 'utf8'));
+  for (const v of videos) {
+    if (v.status !== 'published') continue;
+    for (const t of v.tags || []) tagCounts.set(t, (tagCounts.get(t) || 0) + 1);
+  }
+} catch {
+  /* videos.json 缺失/损坏时退回三集合口径 */
+}
+
+// 只含 ≤1 条内容（articles+facts+records+videos 口径）的标签页视为薄页，移出 sitemap。
 function isThinTagPage(page) {
   const m = page.match(/\/tags\/([^/]+)\/?$/);
   if (!m) return false;

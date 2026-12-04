@@ -2,7 +2,7 @@
 title: "希利尔湖：粉了两百多年的湖，为什么这几年褪色了"
 description: "澳大利亚希利尔湖曾是标志性的泡泡糖粉色，含盐量约为海水的8倍；2022年一场极端降雨却让它变成了蓝灰色。（封面为褪色前的航拍）"
 category: nature
-tags: ["粉色湖泊", "澳大利亚", "微生物"]
+tags: ["湖泊", "澳大利亚", "微生物"]
 coverImage: "images/articles/lake-hillier-pink.webp"
 coverAlt: "航拍希利尔湖：粉色湖面与深蓝海水之间只隔着一条绿色林带"
 imageCredit: "Yodaobione / Wikimedia Commons"

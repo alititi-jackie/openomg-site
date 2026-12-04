@@ -61,7 +61,6 @@ button{font-family:inherit;cursor:pointer}
 .section-head{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
 .section-head h2{font-size:23px;margin:0;font-weight:800;display:flex;align-items:center;gap:10px}
 .section-head h2::before{content:"";width:5px;height:22px;border-radius:3px;background:var(--brand)}
-.section-head .en{color:var(--ink-2);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .section-head .more{margin-left:auto;font-size:14px;font-weight:700;color:#B45309}
 .section-head .more:hover{text-decoration:underline}
 .grid{display:grid;gap:18px}

@@ -116,7 +116,7 @@ const siteLd = [
     <section class="section" aria-label="今日惊奇">
       <div class="today-band">
         <div>
-          <div class="k">今日惊奇 · Today's Discovery</div>
+          <div class="k">今日惊奇</div>
           <h2>{today.data.title}</h2>
           <p>{today.data.description}</p>
           <a class="btn" href={u(`articles/${today.id}/`)}>打开这篇发现</a>
@@ -129,7 +129,7 @@ const siteLd = [
   {catSections.map(({ cat, list, variant }) => (
     <section class="section" aria-label={cat.name}>
       <div class="section-head">
-        <h2>{cat.name}</h2><span class="en">{cat.en}</span>
+        <h2>{cat.name}</h2>
         <a class="more" href={u(cat.slug + '/')}>查看更多 →</a>
       </div>
       {variant === 'lead' && (
@@ -177,7 +177,7 @@ const siteLd = [
 
   <section class="section" aria-label="精彩视频">
     <div class="section-head">
-      <h2>精彩视频</h2><span class="en">Videos</span>
+      <h2>精彩视频</h2>
       <a class="more" href={u('videos/')}>查看更多 →</a>
     </div>
     <div class="grid c2">
@@ -187,7 +187,7 @@ const siteLd = [
 
   <section class="section" aria-label="知识角">
     <div class="section-head">
-      <h2>知识角</h2><span class="en">Knowledge Corner</span>
+      <h2>知识角</h2>
     </div>
     <div class="know-sub">
       <h3>你知道吗</h3>

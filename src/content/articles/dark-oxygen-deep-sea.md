@@ -2,7 +2,7 @@
 title: "深海「暗氧气」：阳光照不到的海底，石头也能产氧？"
 description: "2024 年的一项研究发现：4000 米深的海底，金属结核周围能测到氧气产生——没有光合作用，氧气从哪来？这一发现仍在争议中，但足够改写教科书的讨论已经开始。"
 category: trending
-tags: ["深海", "氧气", "科学发现"]
+tags: ["深海", "氧气", "科学"]
 coverImage: "images/articles/dark-oxygen-deep-sea.webp"
 coverAlt: "深海机器人拍摄的海底多金属结核矿区"
 imageCredit: "ROV KIEL 6000, GEOMAR / Wikimedia Commons"

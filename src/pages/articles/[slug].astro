@@ -72,7 +72,7 @@ const ld = [
       </div>
     </header>
     <figure class="cover-fig">
-      <div class="cover"><img src={u(d.coverImage)} alt={d.coverAlt} fetchpriority="high" width="1200" height="675" /></div>
+      <div class="cover"><img src={u(d.coverImage)} srcset={`${u(d.coverImage.replace(/\.[^./]+$/, '-640.webp'))} 640w, ${u(d.coverImage)} 1280w`} sizes="(max-width: 1000px) 92vw, 960px" alt={d.coverAlt} fetchpriority="high" width="1200" height="675" /></div>
       <figcaption class="credit">封面图片：{d.imageCredit}（{d.imageLicense}）</figcaption>
     </figure>
     <ActButtons type="article" id={a.id} title={d.title} href={`articles/${a.id}/`} cover={d.coverImage} kind={categoryName(d.category)} />

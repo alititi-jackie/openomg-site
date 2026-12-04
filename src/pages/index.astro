@@ -12,6 +12,7 @@ import videosData from '../data/videos.json';
 
 const articles = (await getCollection('articles', ({ data }) => data.status === 'published'))
   .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+const img640 = (p: string) => p.replace(/\.[^./]+$/, '-640.webp');
 const featured = articles.filter((a) => a.data.featured);
 
 /* ---------- 首页全局排重池：一篇文章在首页只出现一次 ---------- */
@@ -74,7 +75,6 @@ const records = (await getCollection('records', ({ data }) => data.status === 'p
   .slice(0, 3);
 const siteLd = [
   { '@context': 'https://schema.org', '@type': 'Organization', name: 'OpenOMG', url: 'https://openomg.com/', slogan: 'Open the World. Say OMG!' },
-  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'OpenOMG', url: 'https://openomg.com/', inLanguage: 'zh-CN' },
 ];
 ---
 <Base
@@ -84,7 +84,7 @@ const siteLd = [
 >
   <section class="hero" aria-label="重点精选">
     <a class="hero-main" href={u(`articles/${heroMain.id}/`)}>
-      <img class="ph" src={u(heroMain.data.coverImage)} alt={heroMain.data.coverAlt} fetchpriority="high" width="1200" height="675" />
+      <img class="ph" src={u(heroMain.data.coverImage)} srcset={`${u(img640(heroMain.data.coverImage))} 640w, ${u(heroMain.data.coverImage)} 1280w`} sizes="(max-width: 860px) 92vw, (max-width: 1080px) 62vw, 670px" alt={heroMain.data.coverAlt} fetchpriority="high" width="1200" height="675" />
       <span class="hero-shade"></span>
       <span class="hero-brand" aria-hidden="true">
         <span class="hb-line"><span class="om">O</span>h <span class="om">M</span>y <span class="om">G</span>od<span class="om">!</span></span>
@@ -100,7 +100,7 @@ const siteLd = [
     <div class="hero-side">
       {heroSide.map((a) => (
         <a class="hero-card" href={u(`articles/${a.id}/`)}>
-          <img class="ph" src={u(a.data.coverImage)} alt={a.data.coverAlt} loading="eager" fetchpriority="high" width="640" height="400" />
+          <img class="ph" src={u(a.data.coverImage)} srcset={`${u(img640(a.data.coverImage))} 640w, ${u(a.data.coverImage)} 1280w`} sizes="(max-width: 860px) 92vw, (max-width: 1080px) 31vw, 350px" alt={a.data.coverAlt} loading="eager" fetchpriority="high" width="640" height="400" />
           <span class="hero-shade"></span>
           <OmgMark a={a} variant="chip" />
           <span class="hero-txt">
@@ -121,7 +121,7 @@ const siteLd = [
           <p>{today.data.description}</p>
           <a class="btn" href={u(`articles/${today.id}/`)}>打开这篇发现</a>
         </div>
-        <img src={u(today.data.coverImage)} alt={today.data.coverAlt} loading="lazy" width="680" height="425" />
+        <img src={u(today.data.coverImage)} srcset={`${u(img640(today.data.coverImage))} 640w, ${u(today.data.coverImage)} 1280w`} sizes="(max-width: 860px) 92vw, 340px" alt={today.data.coverAlt} loading="lazy" width="680" height="425" />
       </div>
     </section>
   )}
@@ -136,7 +136,7 @@ const siteLd = [
         <>
           <article class="card card-wide">
             <a class="thumb" href={u(`articles/${list[0].id}/`)} aria-label={list[0].data.title}>
-              <img src={u(list[0].data.coverImage)} alt={list[0].data.coverAlt} loading="lazy" width="880" height="495" />
+              <img src={u(list[0].data.coverImage)} srcset={`${u(img640(list[0].data.coverImage))} 640w, ${u(list[0].data.coverImage)} 1280w`} sizes="(max-width: 860px) 92vw, 570px" alt={list[0].data.coverAlt} loading="lazy" width="880" height="495" />
               <OmgMark a={list[0]} variant="chip" />
             </a>
             <div class="body">
@@ -224,7 +224,7 @@ const siteLd = [
     <div class="grid c3">
       {records.map((r) => (
         <article class="card">
-          <a class="thumb" href={u(`records/${r.id}/`)}><img src={u(r.data.coverImage)} alt={r.data.coverAlt} loading="lazy" width="640" height="360" /></a>
+          <a class="thumb" href={u(`records/${r.id}/`)}><img src={u(r.data.coverImage)} srcset={`${u(img640(r.data.coverImage))} 640w, ${u(r.data.coverImage)} 1280w`} sizes="(max-width: 640px) 92vw, 320px" alt={r.data.coverAlt} loading="lazy" width="640" height="360" /></a>
           <div class="body">
             <div><span class="tag-chip">{r.data.category}</span></div>
             <h3><a href={u(`records/${r.id}/`)}>{r.data.title}</a></h3>

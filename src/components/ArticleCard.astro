@@ -5,10 +5,11 @@ import OmgMark from './OmgMark.astro';
 interface Props { a: any; eager?: boolean }
 const { a, eager = false } = Astro.props;
 const d = a.data;
+const cover640 = d.coverImage.replace(/\.[^./]+$/, '-640.webp');
 ---
 <article class="card">
   <a class="thumb" href={u(`articles/${a.id}/`)} aria-label={d.title}>
-    <img src={u(d.coverImage)} alt={d.coverAlt} loading={eager ? 'eager' : 'lazy'} width="640" height="360" />
+    <img src={u(d.coverImage)} srcset={`${u(cover640)} 640w, ${u(d.coverImage)} 1280w`} sizes="(max-width: 640px) 92vw, 320px" alt={d.coverAlt} loading={eager ? 'eager' : 'lazy'} width="640" height="360" />
     <OmgMark a={a} variant="chip" />
   </a>
   <div class="body">

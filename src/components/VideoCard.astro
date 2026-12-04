@@ -2,10 +2,11 @@
 import { u, fmtDate } from '../utils/site';
 interface Props { v: any; eager?: boolean }
 const { v, eager = false } = Astro.props;
+const thumb640 = v.thumbnail.replace(/\.[^./]+$/, '-640.webp');
 ---
 <article class="card">
   <a class="thumb" href={u(`videos/watch/${v.stableId}/`)} aria-label={v.title}>
-    <img src={u(v.thumbnail)} alt={v.title} loading={eager ? 'eager' : 'lazy'} width="640" height="360" />
+    <img src={u(v.thumbnail)} srcset={`${u(thumb640)} 640w, ${u(v.thumbnail)} 1280w`} sizes="(max-width: 640px) 92vw, 320px" alt={v.title} loading={eager ? 'eager' : 'lazy'} width="640" height="360" />
     <span class="play-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
     {v.duration && <span class="duration">{v.duration}</span>}
     {v.isShort && <span class="short-badge">Shorts</span>}

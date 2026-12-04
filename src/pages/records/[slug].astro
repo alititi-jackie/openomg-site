@@ -27,7 +27,7 @@ const { Content } = await render(r);
       </div>
     </header>
     <figure class="cover-fig">
-      <div class="cover"><img src={u(d.coverImage)} alt={d.coverAlt} fetchpriority="high" width="1200" height="675" /></div>
+      <div class="cover"><img src={u(d.coverImage)} srcset={`${u(d.coverImage.replace(/\.[^./]+$/, '-640.webp'))} 640w, ${u(d.coverImage)} 1280w`} sizes="(max-width: 1000px) 92vw, 960px" alt={d.coverAlt} fetchpriority="high" width="1200" height="675" /></div>
       <figcaption class="credit">图片：{d.imageCredit}（{d.imageLicense}）</figcaption>
     </figure>
     <ActButtons type="record" id={r.id} title={d.title} href={`records/${r.id}/`} cover={d.coverImage} kind="世界之最" />

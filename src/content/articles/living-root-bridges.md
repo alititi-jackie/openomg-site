@@ -1,7 +1,7 @@
 ---
 title: "印度活树根桥：用几十年「种」出一座能走几百年的桥"
 description: "在印度梅加拉亚邦的雨林里，卡西族人把橡胶榕的根系引过河流，编成活的桥梁。一座桥要生长几十年，却比钢桥更长寿。"
-category: amazing
+category: culture
 tags: ["树根桥", "印度", "传统智慧", "世界文化"]
 coverImage: "images/articles/living-root-bridges.webp"
 coverAlt: "梅加拉亚邦著名的双层活树根桥"

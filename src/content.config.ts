@@ -7,7 +7,7 @@ const articles = defineCollection({
     title: z.string(),
     originalTitle: z.string().optional(),
     description: z.string(),
-    category: z.enum(['trending', 'amazing', 'nature', 'technology', 'engineering', 'innovations']),
+    category: z.enum(['trending', 'amazing', 'nature', 'technology', 'engineering', 'innovations', 'culture']),
     tags: z.array(z.string()).default([]),
     coverImage: z.string(),
     coverAlt: z.string(),
